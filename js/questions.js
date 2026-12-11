@@ -5,7 +5,7 @@
 export const SECTIONS = {
   ernaehrung: {
     title: "Ernährung",
-    emoji: "🥦",
+    icon: "ernaehrung", color: "green",
     questions: [
       ["Welche Nährstoffe liefern dem Körper Energie?", "Kohlenhydrate, Fette, Eiweisse", ["Vitamine, Mineralstoffe, Wasser", "Kohlenhydrate, Vitamine, Ballaststoffe", "Fette, Wasser, Spurenelemente"], "Nur KH, Fette und Eiweisse sind Energielieferanten. Vitamine und Mineralstoffe braucht man trotzdem, aber sie liefern keine Energie."],
       ["Was ist der Baustoffwechsel?", "Aufbau körpereigener Stoffe aus Nährstoffen", ["Abbau von Nährstoffen zur Energiegewinnung", "Ausscheidung von Abfällen über die Niere", "Zerkleinern der Nahrung mit den Zähnen"], "Baustoffwechsel = aufbauen. Betriebsstoffwechsel = abbauen, um Energie (ATP) zu gewinnen."],
@@ -31,7 +31,7 @@ export const SECTIONS = {
   },
   verdauung: {
     title: "Verdauung",
-    emoji: "🧪",
+    icon: "verdauung", color: "amber",
     questions: [
       ["Warum müssen wir die Nahrung verdauen?", "Makromoleküle sind zu gross für die Darmwand und werden in Bausteine zerlegt", ["Damit die Nahrung schneller durch den Darm rutscht und weniger lang drin bleibt", "Weil beim Verdauen die meiste Energie für den Körper entsteht", "Damit aus der Nahrung genug Wasser für den Körper gewonnen wird"], "Stärke, Proteine, Fette sind zu gross und körperfremd. Erst die Bausteine werden resorbiert und umgebaut."],
       ["Was sind Enzyme?", "Proteine, die als Biokatalysatoren Reaktionen beschleunigen", ["Fette, die bei einer Reaktion verbraucht werden", "Kohlenhydrate, die als Energielieferanten dienen", "Mineralstoffe, die Reaktionen verlangsamen"], "Enzyme werden bei der Reaktion nicht verbraucht und arbeiten bei Körpertemperatur."],
@@ -58,7 +58,7 @@ export const SECTIONS = {
   },
   blut: {
     title: "Blut",
-    emoji: "🩸",
+    icon: "blut", color: "red",
     questions: [
       ["Wie viel Blut hat ein Erwachsener ungefähr?", "ca. 5 Liter", ["ca. 1 Liter", "ca. 12 Liter", "ca. 0,5 Liter"], "Das Theorieblatt nennt 4,5 L bei 70 kg. Merke: ungefähr 5 L."],
       ["Wie gross ist der Anteil Blutplasma am Blut?", "Gut die Hälfte (ca. 55 %)", ["Etwa ein Zehntel (ca. 10 %)", "Fast alles (ca. 90 %)", "Etwa ein Viertel (ca. 25 %)"], "Der Rest sind vor allem Erythrozyten. Das Plasma selbst ist zu 90 % Wasser."],
@@ -87,7 +87,7 @@ export const SECTIONS = {
   },
   herz: {
     title: "Herz & Kreislauf",
-    emoji: "❤️",
+    icon: "herz", color: "rose",
     questions: [
       ["Was ist die Definition einer Arterie?", "Ein Gefäss, das Blut vom Herzen weg führt", ["Ein Gefäss mit sauerstoffreichem Blut", "Ein Gefäss, das Blut zum Herzen führt", "Ein Gefäss mit Venenklappen"], "Arterie/Vene sagt nur die Richtung. Darum gibt es die Lungenarterie mit venösem Blut."],
       ["Was ist die Pfortader?", "Eine Vene, die Blut vom Darm zur Leber bringt", ["Eine Arterie, die Blut von der Leber zum Darm bringt", "Eine Vene, die Blut von der Lunge zum Herzen bringt", "Eine Arterie, die den Herzmuskel mit Blut versorgt"], "Nährstoffreiches, O₂-armes Blut geht zuerst zur Leber. Danach Lebervene → untere Hohlvene."],

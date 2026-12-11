@@ -3,8 +3,9 @@ import { SECTIONS, QUESTIONS_PER_ROUND, SECONDS_PER_QUESTION, POINTS_CORRECT, PO
 import * as api from "./leaderboard.js";
 import { sound } from "./sound.js";
 import { BADGES, owned, award } from "./badges.js";
+import { icon, tile } from "./icons.js";
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";
 const $ = sel => document.querySelector(sel);
 // Element mit Text bauen. Benutzereingaben (Spitznamen) kommen nur über textContent
 // auf die Seite, nie über innerHTML. So kann niemand Code einschleusen (XSS).
@@ -18,7 +19,7 @@ function el(tag, cls, text) {
 const NAME_RE = /^[A-Za-z0-9ÄÖÜäöüÉÈÀéèàçß _.\-]{2,16}$/;
 const DUEL_RE = /^[A-HJ-NP-Z2-9]{6}$/;
 const TOPICS = Object.keys(SECTIONS);
-const ALL = { ...SECTIONS, mix: { title: "Mix", emoji: "🎲", questions: Object.values(SECTIONS).flatMap(s => s.questions) } };
+const ALL = { ...SECTIONS, mix: { title: "Mix", icon: "mix", color: "indigo", questions: Object.values(SECTIONS).flatMap(s => s.questions) } };
 
 const user = {
   get code() { return localStorage.getItem("code") || ""; },
@@ -40,7 +41,7 @@ function toast(text) {
 }
 function giveBadge(id) {
   const b = award(id);
-  if (b) { toast(`Neues Abzeichen: ${b.icon} ${b.name}`); sound.play("badge"); }
+  if (b) { toast(`Neues Abzeichen: ${b.name}`); sound.play("badge"); }
 }
 
 // ---------- Navigation (über den #-Teil der Adresse, damit der Zurück-Knopf funktioniert) ----------
@@ -74,7 +75,7 @@ document.addEventListener("click", ev => {
 
 // ---------- Ton an/aus ----------
 const soundBtn = $("#sound");
-const renderSound = () => { soundBtn.textContent = sound.on ? "🔊" : "🔇"; soundBtn.setAttribute("aria-label", sound.on ? "Ton ausschalten" : "Ton einschalten"); };
+const renderSound = () => { soundBtn.replaceChildren(icon(sound.on ? "soundOn" : "soundOff")); soundBtn.setAttribute("aria-label", sound.on ? "Ton ausschalten" : "Ton einschalten"); };
 soundBtn.addEventListener("click", () => { sound.toggle(); renderSound(); });
 renderSound();
 
@@ -103,31 +104,31 @@ $("#login-form").addEventListener("submit", async ev => {
 });
 
 // ---------- Startseite ----------
-function card(emoji, title, sub, playHref, boardHref) {
+function card(ic, color, title, sub, playHref, boardHref) {
   const c = el("div", "card");
-  c.append(el("div", "card-emoji", emoji), el("h3", "", title), el("p", "muted small", sub));
+  c.append(tile(ic, color), el("h3", "", title), el("p", "muted small", sub));
   const row = el("div", "row");
   const play = el("a", "btn", "Spielen"); play.href = playHref;
   row.append(play);
-  if (boardHref) { const b = el("a", "btn ghost icon", "🏆"); b.href = boardHref; b.setAttribute("aria-label", "Bestenliste " + title); row.append(b); }
+  if (boardHref) { const b = el("a", "btn ghost icon"); b.append(icon("trophy")); b.href = boardHref; b.setAttribute("aria-label", "Bestenliste " + title); row.append(b); }
   c.append(row);
   return c;
 }
 
 function showHome() {
   show("home");
-  $("#hello").textContent = `Hallo ${user.name}`;
+  $("#hello").textContent = `Hallo, ${user.name}`;
   $("#mode-note").hidden = api.isOnline();
   const grid = $("#sections");
   grid.replaceChildren();
   for (const [key, s] of Object.entries(ALL)) {
     const best = localStorage.getItem("best_" + key);
-    grid.append(card(s.emoji, s.title, `${s.questions.length} Fragen` + (best ? ` · Rekord ${best}` : ""), "#quiz-" + key, "#board-" + key));
+    grid.append(card(s.icon, s.color, s.title, `${s.questions.length} Fragen` + (best ? ` · Rekord ${best}` : ""), "#quiz-" + key, "#board-" + key));
   }
   const sb = localStorage.getItem("best_sprint");
   $("#modes").replaceChildren(
-    card("⏱️", "Sprint", `${SPRINT_SECONDS} Sekunden, so viele wie möglich` + (sb ? ` · Rekord ${sb}` : ""), "#sprint", "#board-sprint"),
-    card("⚔️", "Duell", api.isOnline() ? "Gleiche Fragen, wer holt mehr Punkte?" : "Nur online verfügbar", "#duel")
+    card("sprint", "cyan", "Sprint", `${SPRINT_SECONDS} Sekunden, so viele wie möglich` + (sb ? ` · Rekord ${sb}` : ""), "#sprint", "#board-sprint"),
+    card("duel", "violet", "Duell", api.isOnline() ? "Gleiche Fragen, wer holt mehr Punkte?" : "Nur online verfügbar", "#duel")
   );
   $("#badge-count").textContent = `${owned().size}/${BADGES.length}`;
 }
@@ -148,8 +149,8 @@ function startSprint() {
 function startGame(g) {
   show("quiz");
   game = { ...g, i: 0, score: 0, streak: 0, bestStreak: 0, right: 0, wrong: [], answered: 0 };
-  const info = g.mode === "sprint" ? { emoji: "⏱️", title: "Sprint" } : ALL[g.section];
-  $("#quiz-title").textContent = `${info.emoji} ${info.title}` + (g.mode === "duel" ? " · Duell" : "");
+  const info = g.mode === "sprint" ? { title: "Sprint" } : ALL[g.section];
+  $("#quiz-title").textContent = info.title + (g.mode === "duel" ? " · Duell" : "");
   if (g.mode === "sprint") game.end = performance.now() + SPRINT_SECONDS * 1000;
   let raf = 0;
   const tick = now => {
@@ -177,7 +178,7 @@ function nextQuestion() {
   game.start = performance.now();
   if (game.mode !== "sprint") $("#q-count").textContent = `Frage ${game.i + 1} von ${game.qs.length}`;
   $("#q-score").textContent = `${game.score}`;
-  $("#q-streak").textContent = game.streak >= 2 ? `🔥 ${game.streak} in Folge` : "";
+  $("#q-streak").textContent = game.streak >= 2 ? `Serie ${game.streak}` : "";
   $("#question").textContent = q;
   $("#explain").hidden = true;
   $("#next").hidden = true;
@@ -222,7 +223,7 @@ function answer(btn, ok) {
     sound.play("wrong");
   }
   $("#q-score").textContent = `${game.score}`;
-  $("#q-streak").textContent = game.streak >= 2 ? `🔥 ${game.streak} in Folge` : "";
+  $("#q-streak").textContent = game.streak >= 2 ? `Serie ${game.streak}` : "";
   if (game.mode === "sprint") { // Sprint: kurz zeigen, dann automatisch weiter
     game.auto = setTimeout(() => { if (!game) return; game.i++; nextQuestion(); }, ok ? 500 : 1400);
     return;
@@ -304,7 +305,7 @@ function renderRanking(list, rows, extra) {
   if (!rows.length) list.append(el("li", "muted", "Noch keine Einträge."));
   rows.forEach((e, i) => {
     const li = el("li", e.me ? "me" : "");
-    li.append(el("span", "pos", ["🥇", "🥈", "🥉"][i] || `${i + 1}.`), el("span", "name", e.name));
+    li.append(el("span", "pos" + (i < 3 ? " p" + (i + 1) : ""), String(i + 1)), el("span", "name", e.name));
     if (extra) li.append(el("span", "muted small", extra(e)));
     li.append(el("span", "pts", String(e.score)));
     list.append(li);
@@ -331,7 +332,7 @@ function showDuelMenu() {
   const box = $("#duel-sections");
   box.replaceChildren();
   for (const [key, s] of Object.entries(ALL)) {
-    const b = el("button", "chip", `${s.emoji} ${s.title}`);
+    const b = el("button", "chip", s.title);
     b.type = "button";
     b.addEventListener("click", async () => {
       $("#duel-msg").textContent = "Duell wird erstellt…";
@@ -379,7 +380,7 @@ async function showDuelResult(id) {
   try {
     const d = await api.getDuel(user.code, id);
     if (!d) { list.replaceChildren(el("li", "bad", "Duell nicht gefunden.")); return; }
-    $("#duel-topic").textContent = `${ALL[d.section].emoji} ${ALL[d.section].title} · 10 gleiche Fragen für alle`;
+    $("#duel-topic").textContent = `${ALL[d.section].title} · 10 gleiche Fragen für alle`;
     play.hidden = d.played;
     play.href = "#duel-play-" + id;
     const stop = api.watchDuel(user.code, id, rows => {
@@ -398,7 +399,7 @@ function showBadges() {
   grid.replaceChildren();
   for (const b of BADGES) {
     const c = el("div", "badge" + (have.has(b.id) ? " got" : ""));
-    c.append(el("div", "badge-icon", b.icon), el("strong", "", b.name), el("p", "muted small", b.desc));
+    c.append(tile(b.icon, have.has(b.id) ? "indigo" : "gray"), el("strong", "", b.name), el("p", "muted small", b.desc));
     grid.append(c);
   }
 }

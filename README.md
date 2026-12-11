@@ -1,6 +1,6 @@
 # Bio-Battle 2q
 
-© 2026 Elia Berger. Alle Rechte vorbehalten. Inoffizielle Lernhilfe der Klasse 2q.
+© 2026 Elia Berger. Alle Rechte vorbehalten.
 
 Lern-Quiz für die Bio-Prüfung der Klasse 2q (Ernährung, Verdauung, Blut, Herz und Kreislauf).
 Reine HTML/CSS/JavaScript-Website, gehostet auf GitHub Pages, Bestenliste und Duelle über Firebase Firestore.

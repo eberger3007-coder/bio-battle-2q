@@ -8,6 +8,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#4f46e5">
+  <link rel="apple-touch-icon" href="icon.png">
   <title>Bio-Battle 2q</title>
   <meta name="claude:search" content="Lern-Quiz für eine Biologie-Prüfung mit Multiple-Choice-Fragen zu Ernährung, Verdauung, Blut sowie Herz und Kreislauf. Man spielt Runden mit Zeitbonus und Serien, einen Sprint und Duelle, sammelt Abzeichen und sieht Bestenlisten. Cleanes, handytaugliches Design wie eine Lern-App.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -16,7 +17,7 @@
 </head>
 <body>
   <header class="top">
-    <a href="#home" class="logo"><span class="logo-mark">❤</span> Bio-Battle <span class="tag">2q</span></a>
+    <a href="#home" class="logo"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#4f46e5"/><g stroke="#fff" stroke-width="3.5" stroke-linecap="round"><line x1="22" y1="40" x2="32" y2="22"/><line x1="32" y1="22" x2="44" y2="40"/><line x1="22" y1="40" x2="44" y2="40"/></g><circle cx="32" cy="21" r="7" fill="#fff"/><circle cx="21" cy="41" r="6" fill="#c7d2fe"/><circle cx="44" cy="41" r="6" fill="#fff"/></svg> Bio-Battle <span class="tag">2q</span></a>
     <button id="sound" class="icon-btn" type="button"></button>
   </header>
 
@@ -26,13 +27,13 @@
     <!-- Login: Klassencode + Spitzname -->
     <section id="login" class="screen" hidden>
       <h1>Bio-Battle 2q</h1>
-      <p class="muted">Quiz zur Bio-Prüfung: Ernährung, Verdauung, Blut, Herz und Kreislauf.</p>
+      <p class="muted">Ernährung, Verdauung, Blut, Herz und Kreislauf. Trainieren, Punkte sammeln, gegeneinander antreten.</p>
       <form id="login-form" class="panel" autocomplete="off" novalidate>
         <label id="code-row">Klassencode
           <input id="code" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="32" placeholder="steht im Klassenchat">
         </label>
         <label>Spitzname <span class="muted small">(sichtbar in der Bestenliste)</span>
-          <input id="nick" maxlength="16" autocorrect="off" spellcheck="false" placeholder="z. B. Hämoglobin">
+          <input id="nick" maxlength="16" autocorrect="off" spellcheck="false">
         </label>
         <button class="btn big" type="submit">Starten</button>
         <p id="login-msg" class="bad" role="alert"></p>
@@ -44,9 +45,9 @@
       <h1 id="hello"></h1>
       <p id="mode-note" class="note">Testmodus: Die Bestenliste wird nur auf diesem Gerät gespeichert.</p>
       <a href="zusammenfassung.html" class="summary-link">
-        <span class="card-emoji">📄</span>
+        <span class="tile tile-indigo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></span>
         <span><strong>Zusammenfassung</strong><br><span class="muted small">Alles Wichtige auf einer Seite</span></span>
-        <span class="chev">›</span>
+        <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
       </a>
       <h2 class="section-h">Themen</h2>
       <p class="muted small">10 Fragen pro Runde, 20 Sekunden pro Frage. Schnelle Antworten geben Zeitbonus, ab 3 richtigen in Folge gibt es Serienbonus.</p>
@@ -54,9 +55,9 @@
       <h2 class="section-h">Spielmodi</h2>
       <div id="modes" class="grid"></div>
       <a href="#badges" class="summary-link">
-        <span class="card-emoji">🏅</span>
+        <span class="tile tile-amber"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span>
         <span><strong>Abzeichen</strong><br><span id="badge-count" class="muted small"></span></span>
-        <span class="chev">›</span>
+        <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
       </a>
       <button id="logout" class="link" type="button">Spitzname ändern</button>
     </section>
@@ -64,7 +65,7 @@
     <!-- Quiz -->
     <section id="quiz" class="screen" hidden>
       <div class="quiz-head">
-        <a href="#home" class="icon-btn" aria-label="Abbrechen">✕</a>
+        <a href="#home" class="icon-btn" aria-label="Abbrechen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></a>
         <strong id="quiz-title"></strong>
         <span id="q-score" class="pill"></span>
       </div>
@@ -150,7 +151,7 @@
       <h1>Über Bio-Battle</h1>
       <div class="panel">
         <h3>Was ist das?</h3>
-        <p>Eine inoffizielle Lernhilfe der Klasse 2q für das Bio-EX zu Ernährung, Verdauung, Blut sowie Herz und Kreislauf. Die Fragen richten sich nach den Lernzielen, sind aber selbst geschrieben und keine offiziellen Prüfungsfragen. Fehler sind möglich: Im Zweifel gelten die Unterlagen der Lehrperson.</p>
+        <p>Bio-Battle ist eine inoffizielle Lernhilfe der Klasse 2q für das Bio-EX zu Ernährung, Verdauung, Blut sowie Herz und Kreislauf. Die Fragen richten sich nach den Lernzielen, sind aber selbst geschrieben und keine offiziellen Prüfungsfragen. Fehler sind möglich: Im Zweifel gelten die Unterlagen der Lehrperson.</p>
       </div>
       <div class="panel">
         <h3>Datenschutz</h3>
@@ -168,7 +169,7 @@
   </main>
   <footer class="foot">
     <p>© 2026 Elia Berger · Alle Rechte vorbehalten</p>
-    <p>Inoffizielle Lernhilfe der Klasse 2q · <a href="#about">Über &amp; Datenschutz</a> · <span id="version"></span></p>
+    <p><a href="#about">Über &amp; Datenschutz</a> · <span id="version"></span></p>
   </footer>
   <div id="toast" class="toast" role="status" hidden></div>
   <canvas id="confetti" hidden></canvas>
