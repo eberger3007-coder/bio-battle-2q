@@ -43,17 +43,23 @@
     <!-- Startseite -->
     <section id="home" class="screen" hidden>
       <h1 id="hello"></h1>
+      <p class="muted lead">Zuerst den Stoff lesen, dann mit Quiz und Duellen festigen.</p>
       <p id="mode-note" class="note">Testmodus: Die Bestenliste wird nur auf diesem Gerät gespeichert.</p>
-      <a href="zusammenfassung.html" class="summary-link">
-        <span class="tile tile-indigo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></span>
-        <span><strong>Zusammenfassung</strong><br><span class="muted small">Alles Wichtige auf einer Seite</span></span>
-        <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+
+      <div class="step"><span class="step-n">1</span><h2>Lernen</h2></div>
+      <a href="zusammenfassung.html" class="hero">
+        <span class="hero-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></span>
+        <span class="hero-text"><strong>Zusammenfassung</strong><span>Alle Lernziele kompakt, mit Grafiken und Tabellen</span></span>
+        <span class="hero-btn">Lesen</span>
       </a>
-      <h2 class="section-h">Themen</h2>
-      <p class="muted small">10 Fragen pro Runde, 20 Sekunden pro Frage. Schnelle Antworten geben Zeitbonus, ab 3 richtigen in Folge gibt es Serienbonus.</p>
+
+      <div class="step"><span class="step-n">2</span><h2>Spielen</h2></div>
+      <div id="modes" class="list"></div>
+
+      <div class="step"><span class="step-n">3</span><h2>Themen einzeln üben</h2></div>
+      <p class="muted small">10 Fragen, je 20 Sekunden. Schnelle Antworten geben Zeitbonus, ab 3 richtigen in Folge gibt es Serienbonus.</p>
       <div id="sections" class="grid"></div>
-      <h2 class="section-h">Spielmodi</h2>
-      <div id="modes" class="grid"></div>
+
       <a href="#badges" class="summary-link">
         <span class="tile tile-amber"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span>
         <span><strong>Abzeichen</strong><br><span id="badge-count" class="muted small"></span></span>
@@ -110,16 +116,20 @@
       <h1>Duell</h1>
       <p id="duel-offline" class="note">Das Duell funktioniert erst, wenn die Website mit Firebase verbunden ist.</p>
       <div id="duel-online">
+        <ol class="how">
+          <li><strong>Duell erstellen</strong> und ein Thema wählen. Du bekommst einen Code.</li>
+          <li><strong>Code oder Link schicken</strong>, z. B. im Klassenchat.</li>
+          <li><strong>Alle spielen</strong> die gleichen 10 Fragen. Die Rangliste erscheint live.</li>
+        </ol>
         <div class="panel">
-          <h3>Neues Duell</h3>
-          <p class="muted small">Thema wählen. Alle, die den Code eingeben, bekommen die gleichen 10 Fragen.</p>
+          <h3>Duell erstellen</h3>
+          <p class="muted small">Thema antippen:</p>
           <div id="duel-sections" class="chips"></div>
         </div>
         <form id="join-form" class="panel" novalidate>
-          <h3>Duell beitreten</h3>
-          <label>Duell-Code
-            <input id="join-code" maxlength="6" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="z. B. K7QF2M">
-          </label>
+          <h3>Ich habe einen Code</h3>
+          <p class="muted small">Den 6-stelligen Code bekommst du von der Person, die das Duell erstellt hat.</p>
+          <input id="join-code" class="code-input" maxlength="6" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Duell-Code">
           <button class="btn big" type="submit">Beitreten</button>
         </form>
         <p id="duel-msg" class="bad" role="alert"></p>
@@ -127,16 +137,23 @@
       <a href="#home" class="link">Zur Übersicht</a>
     </section>
 
-    <!-- Duell-Resultat -->
+    <!-- Duell-Raum -->
     <section id="duel-result" class="screen" hidden>
-      <h1>Duell <span id="duel-id" class="mono"></span></h1>
+      <h1 id="duel-head">Duell</h1>
       <p id="duel-topic" class="muted"></p>
-      <div class="row">
-        <a id="duel-play" class="btn" href="#duel">Jetzt spielen</a>
-        <button id="duel-share" class="btn ghost" type="button">Code teilen</button>
+      <div id="duel-invite" class="panel center">
+        <p class="muted small">Duell-Code</p>
+        <div id="duel-id" class="duel-code"></div>
+        <p id="duel-invite-text" class="small"></p>
+        <div class="row">
+          <button id="duel-share" class="btn ghost" type="button">Link teilen</button>
+          <button id="duel-copy" class="btn ghost" type="button">Code kopieren</button>
+        </div>
       </div>
+      <a id="duel-play" class="btn big" href="#duel">Jetzt spielen</a>
+      <h3 class="section-h">Rangliste</h3>
       <ol id="duel-list" class="board"></ol>
-      <p class="muted small">Die Liste aktualisiert sich automatisch.</p>
+      <p class="muted small">Aktualisiert sich automatisch, sobald jemand fertig ist.</p>
       <a href="#home" class="link">Zur Übersicht</a>
     </section>
 

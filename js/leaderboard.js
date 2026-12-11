@@ -89,7 +89,7 @@ export async function getDuel(code, id) {
   const snap = await fb.getDoc(fb.doc(db, "duels", code, "games", id));
   if (!snap.exists()) return null;
   const mine = await fb.getDoc(fb.doc(db, "duels", code, "games", id, "players", uid));
-  return { id, section: snap.data().section, seed: snap.data().seed, played: mine.exists() };
+  return { id, section: snap.data().section, seed: snap.data().seed, played: mine.exists(), mine: snap.data().by === uid };
 }
 
 export async function saveDuelResult(code, id, name, score, right) {

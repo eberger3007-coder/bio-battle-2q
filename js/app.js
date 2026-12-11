@@ -5,7 +5,7 @@ import { sound } from "./sound.js";
 import { BADGES, owned, award } from "./badges.js";
 import { icon, tile } from "./icons.js";
 
-export const VERSION = "1.1.0";
+export const VERSION = "1.2.0";
 const $ = sel => document.querySelector(sel);
 // Element mit Text bauen. Benutzereingaben (Spitznamen) kommen nur über textContent
 // auf die Seite, nie über innerHTML. So kann niemand Code einschleusen (XSS).
@@ -104,14 +104,18 @@ $("#login-form").addEventListener("submit", async ev => {
 });
 
 // ---------- Startseite ----------
-function card(ic, color, title, sub, playHref, boardHref) {
-  const c = el("div", "card");
-  c.append(tile(ic, color), el("h3", "", title), el("p", "muted small", sub));
-  const row = el("div", "row");
-  const play = el("a", "btn", "Spielen"); play.href = playHref;
-  row.append(play);
-  if (boardHref) { const b = el("a", "btn ghost icon"); b.append(icon("trophy")); b.href = boardHref; b.setAttribute("aria-label", "Bestenliste " + title); row.append(b); }
-  c.append(row);
+// Karte, die als Ganzes antippbar ist (Link über die ganze Fläche), mit optionalem Bestenliste-Knopf.
+function card(cls, ic, color, title, sub, playHref, boardHref, action = "Starten") {
+  const c = el("div", cls);
+  const link = el("a", "stretch"); link.href = playHref; link.append(el("span", "", title));
+  const text = el("div", "card-text");
+  text.append(el("h3", "", ""), el("p", "muted small", sub));
+  text.firstChild.append(link);
+  c.append(tile(ic, color), text);
+  const side = el("div", "card-side");
+  if (boardHref) { const b = el("a", "btn ghost icon"); b.append(icon("trophy")); b.href = boardHref; b.setAttribute("aria-label", "Bestenliste " + title); side.append(b); }
+  side.append(el("span", "go", action));
+  c.append(side);
   return c;
 }
 
@@ -119,18 +123,19 @@ function showHome() {
   show("home");
   $("#hello").textContent = `Hallo, ${user.name}`;
   $("#mode-note").hidden = api.isOnline();
+  const rec = k => { const b = localStorage.getItem("best_" + k); return b ? ` · Rekord ${b}` : ""; };
+  $("#modes").replaceChildren(
+    card("mode", "duel", "violet", "Duell", api.isOnline() ? "Gegen andere antreten, gleiche Fragen für alle" : "Nur online verfügbar", "#duel", null, "Öffnen"),
+    card("mode", "sprint", "cyan", "Sprint", `${SPRINT_SECONDS} Sekunden, so viele richtige wie möglich` + rec("sprint"), "#sprint", "#board-sprint"),
+    card("mode", "mix", "indigo", "Mix", "10 Fragen aus allen Themen" + rec("mix"), "#quiz-mix", "#board-mix")
+  );
   const grid = $("#sections");
   grid.replaceChildren();
-  for (const [key, s] of Object.entries(ALL)) {
-    const best = localStorage.getItem("best_" + key);
-    grid.append(card(s.icon, s.color, s.title, `${s.questions.length} Fragen` + (best ? ` · Rekord ${best}` : ""), "#quiz-" + key, "#board-" + key));
+  for (const key of TOPICS) {
+    const s = ALL[key];
+    grid.append(card("card topic", s.icon, s.color, s.title, `${s.questions.length} Fragen` + rec(key), "#quiz-" + key, "#board-" + key));
   }
-  const sb = localStorage.getItem("best_sprint");
-  $("#modes").replaceChildren(
-    card("sprint", "cyan", "Sprint", `${SPRINT_SECONDS} Sekunden, so viele wie möglich` + (sb ? ` · Rekord ${sb}` : ""), "#sprint", "#board-sprint"),
-    card("duel", "violet", "Duell", api.isOnline() ? "Gleiche Fragen, wer holt mehr Punkte?" : "Nur online verfügbar", "#duel")
-  );
-  $("#badge-count").textContent = `${owned().size}/${BADGES.length}`;
+  $("#badge-count").textContent = `${owned().size} von ${BADGES.length} gesammelt`;
 }
 
 $("#logout").addEventListener("click", () => { localStorage.removeItem("name"); route(); });
@@ -329,24 +334,28 @@ function showDuelMenu() {
   $("#duel-offline").hidden = api.isOnline();
   $("#duel-online").hidden = !api.isOnline();
   $("#duel-msg").textContent = "";
+  $("#join-code").value = "";
   const box = $("#duel-sections");
   box.replaceChildren();
   for (const [key, s] of Object.entries(ALL)) {
-    const b = el("button", "chip", s.title);
+    const b = el("button", "chip");
     b.type = "button";
+    b.append(icon(s.icon), el("span", "", s.title));
     b.addEventListener("click", async () => {
+      box.querySelectorAll("button").forEach(x => x.disabled = true);
       $("#duel-msg").textContent = "Duell wird erstellt…";
       try { const d = await api.createDuel(user.code, key); location.hash = "duel-" + d.id; }
-      catch (e) { console.error(e); $("#duel-msg").textContent = "Duell konnte nicht erstellt werden."; }
+      catch (e) { console.error(e); $("#duel-msg").textContent = "Duell konnte nicht erstellt werden. Bitte nochmals versuchen."; box.querySelectorAll("button").forEach(x => x.disabled = false); }
     });
     box.append(b);
   }
 }
 
+$("#join-code").addEventListener("input", ev => { ev.target.value = ev.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); });
 $("#join-form").addEventListener("submit", ev => {
   ev.preventDefault();
   const id = $("#join-code").value.trim().toUpperCase();
-  if (!DUEL_RE.test(id)) { $("#duel-msg").textContent = "Der Duell-Code hat 6 Zeichen."; return; }
+  if (!DUEL_RE.test(id)) { $("#duel-msg").textContent = "Der Duell-Code hat 6 Zeichen (Buchstaben und Zahlen)."; return; }
   location.hash = "duel-" + id;
 });
 
@@ -365,13 +374,17 @@ async function playDuel(id) {
 async function showDuelResult(id) {
   show("duel-result");
   $("#duel-id").textContent = id;
+  $("#duel-head").textContent = "Duell";
+  $("#duel-topic").textContent = "";
   const link = location.origin + location.pathname + "#duel-" + id;
   $("#duel-share").onclick = async () => {
-    const text = `Bio-Duell: Code ${id}`;
     try {
-      if (navigator.share) await navigator.share({ title: "Bio-Battle Duell", text, url: link });
+      if (navigator.share) await navigator.share({ title: "Bio-Battle Duell", text: `Duell im Bio-Battle, Code ${id}`, url: link });
       else { await navigator.clipboard.writeText(link); toast("Link kopiert"); }
     } catch { /* Teilen abgebrochen */ }
+  };
+  $("#duel-copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(id); toast("Code kopiert"); } catch { toast("Kopieren nicht möglich"); }
   };
   const list = $("#duel-list"), play = $("#duel-play");
   list.replaceChildren(el("li", "muted", "Wird geladen…"));
@@ -379,14 +392,19 @@ async function showDuelResult(id) {
   if (!api.isOnline()) return;
   try {
     const d = await api.getDuel(user.code, id);
-    if (!d) { list.replaceChildren(el("li", "bad", "Duell nicht gefunden.")); return; }
-    $("#duel-topic").textContent = `${ALL[d.section].title} · 10 gleiche Fragen für alle`;
+    if (!d) { list.replaceChildren(el("li", "bad", "Duell nicht gefunden. Prüfe den Code.")); $("#duel-invite").hidden = true; return; }
+    $("#duel-invite").hidden = false;
+    $("#duel-head").textContent = d.mine ? "Dein Duell ist bereit" : "Du wurdest herausgefordert";
+    $("#duel-topic").textContent = `Thema: ${ALL[d.section].title} · alle bekommen die gleichen 10 Fragen`;
+    $("#duel-invite-text").textContent = d.mine
+      ? "Schicke den Link oder den Code an deine Gegner. Sie tippen auf Duell und geben den Code bei «Ich habe einen Code» ein."
+      : "Lade gerne weitere Personen mit dem Link oder Code ein.";
     play.hidden = d.played;
     play.href = "#duel-play-" + id;
     const stop = api.watchDuel(user.code, id, rows => {
       renderRanking(list, rows, e => `${e.right}/10`);
+      if (!rows.length) list.replaceChildren(el("li", "muted", "Noch niemand fertig."));
       if (rows.length >= 2 && rows[0].me && rows[0].score > rows[1].score) giveBadge("duelwin");
-      if (!rows.length) list.replaceChildren(el("li", "muted", "Noch niemand hat gespielt. Teile den Code und spiel selbst."));
     }, e => { console.error(e); list.replaceChildren(el("li", "bad", "Resultate konnten nicht geladen werden.")); });
     cleanup = stop;
   } catch (e) { console.error(e); list.replaceChildren(el("li", "bad", "Duell konnte nicht geladen werden.")); }
