@@ -5,7 +5,7 @@ import { sound } from "./sound.js";
 import { BADGES, owned, award } from "./badges.js";
 import { icon, tile } from "./icons.js";
 
-export const VERSION = "1.2.0";
+export const VERSION = "1.3.0";
 const $ = sel => document.querySelector(sel);
 // Element mit Text bauen. Benutzereingaben (Spitznamen) kommen nur über textContent
 // auf die Seite, nie über innerHTML. So kann niemand Code einschleusen (XSS).
@@ -64,6 +64,7 @@ function route() {
   if ((m = h.match(/^duel-play-([A-Z0-9]{6})$/))) return playDuel(m[1]);
   if ((m = h.match(/^duel-([A-Z0-9]{6})$/))) return showDuelResult(m[1]);
   if (h === "badges") return showBadges();
+  if (h === "boards") { location.replace("#board-" + (BOARDS.includes(localStorage.getItem("lastBoard")) ? localStorage.getItem("lastBoard") : "mix")); return; }
   showHome();
 }
 window.addEventListener("hashchange", route);
@@ -317,15 +318,37 @@ function renderRanking(list, rows, extra) {
   });
 }
 
+const BOARDS = ["mix", "sprint", ...TOPICS];
+const boardTitle = k => k === "sprint" ? "Sprint" : ALL[k].title;
+
 async function showBoard(section) {
   show("board");
-  const info = section === "sprint" ? { title: "Sprint" } : ALL[section];
-  $("#board-title").textContent = `Bestenliste ${info.title}`;
-  $("#board-play").href = section === "sprint" ? "#sprint" : "#quiz-" + section;
+  localStorage.setItem("lastBoard", section);
+  const tabs = $("#board-tabs");
+  tabs.replaceChildren();
+  for (const k of BOARDS) {
+    const t = el("a", "tab" + (k === section ? " active" : ""), boardTitle(k));
+    t.href = "#board-" + k; t.setAttribute("role", "tab"); t.setAttribute("aria-selected", k === section);
+    tabs.append(t);
+  }
+  tabs.querySelector(".active")?.scrollIntoView({ inline: "center", block: "nearest" });
+  $("#board-sub").textContent = section === "sprint" ? "Höchste Punktzahl im 60-Sekunden-Sprint, Top 20" : `Höchste Punktzahl pro Person in ${boardTitle(section)}, Top 20`;
+  const play = $("#board-play");
+  play.href = section === "sprint" ? "#sprint" : "#quiz-" + section;
+  play.textContent = `${boardTitle(section)} spielen`;
   const list = $("#board-list");
   list.replaceChildren(el("li", "muted", "Wird geladen…"));
-  try { renderRanking(list, await api.loadTop(user.code, section)); }
-  catch (e) { console.error(e); list.replaceChildren(el("li", "bad", "Bestenliste konnte nicht geladen werden.")); }
+  try {
+    const rows = await api.loadTop(user.code, section);
+    if (location.hash !== "#board-" + section) return; // inzwischen anderer Tab
+    renderRanking(list, rows);
+    if (!rows.length) {
+      list.replaceChildren();
+      const li = el("li", "empty");
+      li.append(icon("trophy"), el("strong", "", "Noch keine Einträge"), el("span", "muted small", "Spiel eine Runde und sei die erste Person in dieser Bestenliste."));
+      list.append(li);
+    }
+  } catch (e) { console.error(e); list.replaceChildren(el("li", "bad", "Bestenliste konnte nicht geladen werden. Prüfe die Internetverbindung.")); }
 }
 
 // ---------- Duell ----------
