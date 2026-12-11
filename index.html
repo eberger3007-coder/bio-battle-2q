@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Sicherheit: Der Browser darf nur Code von dieser Website und von Google (Firebase, reCAPTCHA) laden. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self'; img-src 'self' data:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebaseappcheck.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#4f46e5">
+  <title>Bio-Battle 2q</title>
+  <meta name="claude:search" content="Lern-Quiz für eine Biologie-Prüfung mit Multiple-Choice-Fragen zu Ernährung, Verdauung, Blut sowie Herz und Kreislauf. Man spielt Runden mit Zeitbonus und Serien, einen Sprint und Duelle, sammelt Abzeichen und sieht Bestenlisten. Cleanes, handytaugliches Design wie eine Lern-App.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a href="#home" class="logo"><span class="logo-mark">❤</span> Bio-Battle <span class="tag">2q</span></a>
+    <button id="sound" class="icon-btn" type="button"></button>
+  </header>
+
+  <main>
+    <section id="loading" class="screen center" hidden><p class="muted">Wird geladen…</p></section>
+
+    <!-- Login: Klassencode + Spitzname -->
+    <section id="login" class="screen" hidden>
+      <h1>Bio-Battle 2q</h1>
+      <p class="muted">Quiz zur Bio-Prüfung: Ernährung, Verdauung, Blut, Herz und Kreislauf.</p>
+      <form id="login-form" class="panel" autocomplete="off" novalidate>
+        <label id="code-row">Klassencode
+          <input id="code" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="32" placeholder="steht im Klassenchat">
+        </label>
+        <label>Spitzname <span class="muted small">(sichtbar in der Bestenliste)</span>
+          <input id="nick" maxlength="16" autocorrect="off" spellcheck="false" placeholder="z. B. Hämoglobin">
+        </label>
+        <button class="btn big" type="submit">Starten</button>
+        <p id="login-msg" class="bad" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Startseite -->
+    <section id="home" class="screen" hidden>
+      <h1 id="hello"></h1>
+      <p id="mode-note" class="note">Testmodus: Die Bestenliste wird nur auf diesem Gerät gespeichert.</p>
+      <a href="zusammenfassung.html" class="summary-link">
+        <span class="card-emoji">📄</span>
+        <span><strong>Zusammenfassung</strong><br><span class="muted small">Alles Wichtige auf einer Seite</span></span>
+        <span class="chev">›</span>
+      </a>
+      <h2 class="section-h">Themen</h2>
+      <p class="muted small">10 Fragen pro Runde, 20 Sekunden pro Frage. Schnelle Antworten geben Zeitbonus, ab 3 richtigen in Folge gibt es Serienbonus.</p>
+      <div id="sections" class="grid"></div>
+      <h2 class="section-h">Spielmodi</h2>
+      <div id="modes" class="grid"></div>
+      <a href="#badges" class="summary-link">
+        <span class="card-emoji">🏅</span>
+        <span><strong>Abzeichen</strong><br><span id="badge-count" class="muted small"></span></span>
+        <span class="chev">›</span>
+      </a>
+      <button id="logout" class="link" type="button">Spitzname ändern</button>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="screen" hidden>
+      <div class="quiz-head">
+        <a href="#home" class="icon-btn" aria-label="Abbrechen">✕</a>
+        <strong id="quiz-title"></strong>
+        <span id="q-score" class="pill"></span>
+      </div>
+      <div class="timer"><div id="timebar"></div></div>
+      <div class="quiz-meta"><span id="q-count"></span><span id="q-streak"></span></div>
+      <h2 id="question"></h2>
+      <div id="answers"></div>
+      <div id="explain" class="panel" hidden aria-live="polite"></div>
+      <button id="next" class="btn big" type="button" hidden>Weiter</button>
+    </section>
+
+    <!-- Resultat -->
+    <section id="result" class="screen center" hidden>
+      <p class="muted">Punkte</p>
+      <div id="r-score" class="bigscore"></div>
+      <p id="r-record" class="pill-ok">Neuer persönlicher Rekord</p>
+      <p id="r-right"></p>
+      <p id="r-save" class="muted small"></p>
+      <div class="row">
+        <a id="again" class="btn" href="#home">Nochmals</a>
+        <a id="to-board" class="btn ghost" href="#home">Bestenliste</a>
+      </div>
+      <div id="r-wrong-box" class="panel left">
+        <h3>Zum Nachlernen</h3>
+        <ul id="r-wrong" class="wrong-list"></ul>
+      </div>
+      <a href="#home" class="link">Zur Übersicht</a>
+    </section>
+
+    <!-- Bestenliste -->
+    <section id="board" class="screen" hidden>
+      <h1 id="board-title"></h1>
+      <ol id="board-list" class="board"></ol>
+      <div class="row">
+        <a id="board-play" class="btn" href="#home">Spielen</a>
+        <a class="btn ghost" href="#home">Übersicht</a>
+      </div>
+    </section>
+
+    <!-- Duell-Menü -->
+    <section id="duel" class="screen" hidden>
+      <h1>Duell</h1>
+      <p id="duel-offline" class="note">Das Duell funktioniert erst, wenn die Website mit Firebase verbunden ist.</p>
+      <div id="duel-online">
+        <div class="panel">
+          <h3>Neues Duell</h3>
+          <p class="muted small">Thema wählen. Alle, die den Code eingeben, bekommen die gleichen 10 Fragen.</p>
+          <div id="duel-sections" class="chips"></div>
+        </div>
+        <form id="join-form" class="panel" novalidate>
+          <h3>Duell beitreten</h3>
+          <label>Duell-Code
+            <input id="join-code" maxlength="6" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="z. B. K7QF2M">
+          </label>
+          <button class="btn big" type="submit">Beitreten</button>
+        </form>
+        <p id="duel-msg" class="bad" role="alert"></p>
+      </div>
+      <a href="#home" class="link">Zur Übersicht</a>
+    </section>
+
+    <!-- Duell-Resultat -->
+    <section id="duel-result" class="screen" hidden>
+      <h1>Duell <span id="duel-id" class="mono"></span></h1>
+      <p id="duel-topic" class="muted"></p>
+      <div class="row">
+        <a id="duel-play" class="btn" href="#duel">Jetzt spielen</a>
+        <button id="duel-share" class="btn ghost" type="button">Code teilen</button>
+      </div>
+      <ol id="duel-list" class="board"></ol>
+      <p class="muted small">Die Liste aktualisiert sich automatisch.</p>
+      <a href="#home" class="link">Zur Übersicht</a>
+    </section>
+
+    <!-- Abzeichen -->
+    <section id="badges" class="screen" hidden>
+      <h1>Abzeichen</h1>
+      <div id="badge-grid" class="grid"></div>
+      <a href="#home" class="link">Zur Übersicht</a>
+    </section>
+    <!-- Über diese Seite -->
+    <section id="about" class="screen" hidden>
+      <h1>Über Bio-Battle</h1>
+      <div class="panel">
+        <h3>Was ist das?</h3>
+        <p>Eine inoffizielle Lernhilfe der Klasse 2q für das Bio-EX zu Ernährung, Verdauung, Blut sowie Herz und Kreislauf. Die Fragen richten sich nach den Lernzielen, sind aber selbst geschrieben und keine offiziellen Prüfungsfragen. Fehler sind möglich: Im Zweifel gelten die Unterlagen der Lehrperson.</p>
+      </div>
+      <div class="panel">
+        <h3>Datenschutz</h3>
+        <p><strong>Online gespeichert</strong> (Google Firebase): dein Spitzname, deine Punkte, der Zeitpunkt und eine zufällige Geräte-ID. Keine E-Mail, kein echter Name nötig. Nur Personen mit dem Klassencode sehen die Bestenliste.</p>
+        <p><strong>Nur auf diesem Gerät</strong>: Klassencode, Spitzname, Rekorde, Abzeichen und die Ton-Einstellung.</p>
+        <p class="muted small">Einen Eintrag in der Bestenliste löschen lassen: Elia Berger in der Klasse fragen.</p>
+        <button id="wipe" class="btn ghost" type="button">Daten auf diesem Gerät löschen</button>
+      </div>
+      <div class="panel">
+        <h3>Technik</h3>
+        <p class="small">HTML, CSS und JavaScript ohne Frameworks, gehostet auf GitHub Pages. Bestenliste und Duelle über Firebase Firestore, geschützt durch serverseitige Sicherheitsregeln.</p>
+      </div>
+      <a href="#home" class="link">Zur Übersicht</a>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>© 2026 Elia Berger · Alle Rechte vorbehalten</p>
+    <p>Inoffizielle Lernhilfe der Klasse 2q · <a href="#about">Über &amp; Datenschutz</a> · <span id="version"></span></p>
+  </footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <canvas id="confetti" hidden></canvas>
+</body>
+</html>

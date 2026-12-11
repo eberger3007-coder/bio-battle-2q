@@ -1,0 +1,70 @@
+rules_version = '2';
+// Sicherheitsregeln für Bio-Battle 2q.
+// KLASSENCODE wird vor dem Einfügen in die Firebase-Konsole durch den echten Code ersetzt.
+// Der echte Code steht NIE im öffentlichen Repo.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function codeOk(code) { return code == "KLASSENCODE"; }
+    function signedIn() { return request.auth != null; }
+    function validName(n) { return n is string && n.matches('^[A-Za-z0-9ÄÖÜäöüÉÈÀéèàçß _.-]{2,16}$'); }
+    function validSection(s) { return s in ['ernaehrung', 'verdauung', 'blut', 'herz', 'mix']; }
+
+    // Bestenliste: boards/{code}/{section}/{uid}
+    match /boards/{code}/{section}/{uid} {
+      allow list: if signedIn() && codeOk(code) && request.query.limit <= 50;
+      allow get: if signedIn() && codeOk(code);
+      // Max. Punkte: Runde 10*150 + 8*25 = 1700, Sprint: max. ca. 120 Antworten in 60 s, also 15000
+      function validEntry() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['name', 'score', 'ts']) && d.keys().hasAll(['name', 'score', 'ts'])
+          && validName(d.name)
+          && d.score is int && d.score >= 0
+          && d.score <= (section == 'sprint' ? 15000 : 1700)
+          && d.ts == request.time;
+      }
+      allow create: if signedIn() && codeOk(code) && request.auth.uid == uid
+        && (validSection(section) || section == 'sprint') && validEntry();
+      // Nur eigener Eintrag, nur höhere Punkte, höchstens alle 20 Sekunden
+      allow update: if signedIn() && codeOk(code) && request.auth.uid == uid
+        && validEntry()
+        && request.resource.data.score > resource.data.score
+        && request.time > resource.data.ts + duration.value(20, 's');
+      allow delete: if false;
+    }
+
+    // Duelle: duels/{code}/games/{id}
+    match /duels/{code}/games/{id} {
+      allow get: if signedIn() && codeOk(code);
+      allow create: if signedIn() && codeOk(code)
+        && id.matches('^[A-HJ-NP-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['section', 'seed', 'by', 'ts'])
+        && request.resource.data.keys().hasAll(['section', 'seed', 'by', 'ts'])
+        && validSection(request.resource.data.section)
+        && request.resource.data.seed is int && request.resource.data.seed >= 0 && request.resource.data.seed < 1000000000
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.ts == request.time;
+      allow update, delete: if false;
+
+      // Resultate: duels/{code}/games/{id}/players/{uid}, nur einmal pro Gerät
+      match /players/{uid} {
+        allow get: if signedIn() && codeOk(code);
+        allow list: if signedIn() && codeOk(code) && request.query.limit <= 50;
+        allow create: if signedIn() && codeOk(code) && request.auth.uid == uid
+          && exists(/databases/$(database)/documents/duels/$(code)/games/$(id))
+          && request.resource.data.keys().hasOnly(['name', 'score', 'right', 'ts'])
+          && request.resource.data.keys().hasAll(['name', 'score', 'right', 'ts'])
+          && validName(request.resource.data.name)
+          && request.resource.data.score is int && request.resource.data.score >= 0 && request.resource.data.score <= 1700
+          && request.resource.data.right is int && request.resource.data.right >= 0 && request.resource.data.right <= 10
+          && request.resource.data.ts == request.time;
+        allow update, delete: if false;
+      }
+    }
+
+    // Alles andere ist gesperrt.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

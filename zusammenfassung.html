@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+
+<title>Bio-EX 2q Zusammenfassung</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151214);--ink:light-dark(#1d1a1b,#efe9ea);--mute:light-dark(#5d5558,#b5abae);--art:light-dark(#c4122f,#ff5a6e);--ven:light-dark(#1f4fa3,#78a4ff);--line:light-dark(#e6dfe1,#3a3235);--card:light-dark(#faf6f7,#1f1a1c);--key:light-dark(#fff2c2,#3d3416);--keyb:light-dark(#d9a400,#b38a12);--miss:light-dark(#eef1f6,#1d2433)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+header{background:var(--art);color:#fff;padding:20px 16px 16px}
+header div,main,nav div{max-width:860px;margin:0 auto}
+h1,h2{font-family:ui-sans-serif,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,8vw,48px)}
+header p{margin:10px 0 0;max-width:60ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:4px;overflow-x:auto;padding:6px 12px;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:700;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--card);outline:2px solid var(--art)}
+main{padding:0 16px 60px}
+section{padding-top:22px}
+h2{font-size:clamp(28px,6vw,38px);color:var(--art);padding-bottom:6px;border-bottom:3px solid var(--art)}
+h3{font-size:18px;margin:18px 0 4px}
+.lz{display:block;font-size:13px;color:var(--mute);font-weight:400;margin-top:2px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
+.key{background:var(--key);border-left:5px solid var(--keyb);padding:8px 10px;border-radius:6px;margin:8px 0}
+.miss{background:var(--miss);border-left:5px solid var(--ven);padding:6px 10px;border-radius:6px;margin:8px 0;font-size:14px}
+.miss b:first-child{color:var(--ven)}
+.fix{font-size:14.5px;color:var(--mute);border:1px dashed var(--line);padding:8px 10px;border-radius:6px;margin:10px 0}
+figure{margin:10px 0;background:var(--card);border-radius:10px;padding:12px}
+figure{overflow-x:auto}figure svg{display:block;width:100%;height:auto}
+@media(max-width:600px){figure svg{width:600px;max-width:none}figure:has(svg)::before{content:"Grafik seitlich wischen ↔";display:block;font-size:12.5px;color:var(--mute);margin-bottom:4px}figcaption{position:sticky;left:0;max-width:calc(100vw - 56px)}}
+figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.img{background:#fff;border-radius:8px;padding:6px}
+.img img{display:block;width:100%;max-width:460px;margin:auto;height:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute)}
+.scroll{overflow-x:auto}
+.a{color:var(--art);font-weight:700}.g{color:#178a4a;font-weight:700}.r{color:var(--art);font-weight:700}.y{color:#b07d00;font-weight:700}.v{color:var(--ven);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:12px 0}
+.card{background:var(--card);border-radius:10px;padding:10px 12px}
+.card svg{width:84px;height:84px;float:right;margin:0 0 4px 8px}
+.card h4{margin:0 0 4px;font-size:17px}
+.card ul{padding-left:16px;font-size:15px}
+.bars div{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:15px}
+.bars span:first-child{width:8.5em;flex:none}
+.bars i{display:block;height:20px;border-radius:4px;background:var(--art)}
+.bars b{white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.good{border-top:4px solid #178a4a}.bad{border-top:4px solid var(--art)}
+dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;font-size:15.5px}
+dt{font-weight:700}dd{margin:0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:12.5px}.stack td:empty{display:none}dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+.nl p{margin:3px 0}.nl b:first-child{color:var(--art)}</style>
+<script src="js/summary.js"></script>
+</head>
+<body><a href="./" style="display:block;background:#4f46e5;color:#fff;padding:12px 16px;font:600 16px ui-sans-serif,system-ui,sans-serif;text-decoration:none">‹ Zurück zum Bio-Battle</a>
+<header><div>
+<h1>Bio-EX 2q: alles auf einer Seite</h1>
+<p>Die Prüfung ist am Mittwoch, 16. Dezember. Alles ist nach den Lernzielen geordnet. <b>Gelbe</b> Kästen musst du sicher können, <b>blaue</b> stammen nicht aus den Unterlagen.</p>
+</div></header>
+<nav aria-label="Kapitel"><div>
+<a href="#ernaehrung">Ernährung</a><a href="#verdauung">Verdauung</a><a href="#blut">Blut</a><a href="#herz">Herz</a><a href="#kreislauf">Kreislauf</a><a href="#blutdruck">Blutdruck</a><a href="#begriffe">Begriffe</a>
+</div></nav>
+<main>
+
+<!-- ===================== ERNÄHRUNG ===================== -->
+<section id="ernaehrung">
+<h2>Ernährung</h2>
+
+<h3>Stoffwechsel: zwei Ziele<span class="lz">Begriffe Baustoffwechsel / Betriebsstoffwechsel</span></h3>
+<figure>
+<svg viewBox="0 0 640 170" role="img" aria-label="Nährstoffe werden im Baustoffwechsel zu körpereigenen Stoffen und im Betriebsstoffwechsel zu Energie (ATP)">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect x="10" y="60" width="150" height="50" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="85" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">Nährstoffe</text>
+<text x="85" y="100" text-anchor="middle" font-size="12" fill="currentColor">(körperfremd)</text>
+<path d="M160,78 L300,40" stroke="currentColor" stroke-width="2" marker-end="url(#a1)"/>
+<path d="M160,92 L300,130" stroke="currentColor" stroke-width="2" marker-end="url(#a1)"/>
+<rect x="305" y="12" width="325" height="58" rx="10" fill="#178a4a" fill-opacity=".15" stroke="#178a4a" stroke-width="2"/>
+<text x="318" y="36" font-size="15" font-weight="700" fill="currentColor">Baustoffwechsel</text>
+<text x="318" y="57" font-size="13" fill="currentColor">→ körpereigene Stoffe: Wachstum, Erneuerung</text>
+<rect x="305" y="100" width="325" height="58" rx="10" fill="var(--art)" fill-opacity=".12" stroke="var(--art)" stroke-width="2"/>
+<text x="318" y="124" font-size="15" font-weight="700" fill="currentColor">Betriebsstoffwechsel</text>
+<text x="318" y="145" font-size="13" fill="currentColor">→ Abbau, Energie (ATP): Bewegung, Wärme</text>
+</svg>
+<figcaption>Unverdauliches verlässt den Körper über den After, Exkrete über die Niere und CO₂ über die Lunge.</figcaption>
+</figure>
+
+<h3>Woraus Körper und Nahrung bestehen<span class="lz">Die Nahrung und die Bedeutung ihrer Bestandteile</span></h3>
+<p>Der <b>Körper</b> besteht aus 50 bis 70 % Wasser, 15 % Eiweissen, 5 bis 30 % Fett, 5 % Mineralstoffen und je 1 % KH und Nukleinsäuren. Die <b>Nahrung</b> muss Wasser, KH, Fette, Eiweisse, Mineralstoffe und Spurenelemente, Vitamine sowie Ballaststoffe enthalten. Energie liefern nur KH, Fette und Eiweisse.</p>
+<figure>
+<svg viewBox="0 0 640 150" role="img" aria-label="Energiegehalt pro Gramm: Fett 39 kJ, Kohlenhydrate 17 kJ, Eiweiss 17 kJ">
+<text x="0" y="16" font-size="13" fill="currentColor">Energie pro Gramm (Zellatmung)</text>
+<rect x="110" y="30" width="470" height="30" rx="4" fill="#e0a000"/><text x="100" y="51" font-size="15" text-anchor="end" fill="currentColor">Fett</text><text x="570" y="51" font-size="15" font-weight="700" text-anchor="end" fill="#1d1a1b">39 kJ/g</text>
+<rect x="110" y="70" width="205" height="30" rx="4" fill="#178a4a"/><text x="100" y="91" font-size="15" text-anchor="end" fill="currentColor">Kohlenhydrat</text><text x="325" y="91" font-size="15" font-weight="700" fill="currentColor">17 kJ/g</text>
+<rect x="110" y="110" width="205" height="30" rx="4" fill="var(--art)"/><text x="100" y="131" font-size="15" text-anchor="end" fill="currentColor">Eiweiss</text><text x="325" y="131" font-size="15" font-weight="700" fill="currentColor">17 kJ/g</text>
+</svg>
+<figcaption>Eiweiss ist ein schlechter Brennstoff, weil beim Abbau Stickstoff (Harnstoff) entsteht, den die Niere aufwendig ausscheiden muss.</figcaption>
+</figure>
+
+<div class="nl">
+<p><b>Kohlenhydrate</b> sind der wichtigste <b>Betriebsstoff</b>, Glucose dient auch als Rohstoff für Synthesen. Man braucht etwa 5 g/kg pro Tag (55 % der Energie, höchstens 60 g Zucker). Gespeichert werden sie als <b>Glykogen</b> in Leber (100 g) und Muskeln (250 g), Überschuss wird zu Fett. Es gibt Einfachzucker (Glucose, Fructose), Zweifachzucker (Saccharose, Maltose, Laktose) und Vielfachzucker (Stärke, Glykogen, Cellulose). <b>Cellulose ist unverdaulich</b> und wirkt als Ballaststoff.</p>
+<p><b>Fette</b> dienen als Energiespeicher (fast unbegrenzt), Wärmeisolation, Polster (Auge, Niere) und Träger der fettlöslichen Vitamine. Bedarf: 1 bis 1,4 g/kg pro Tag (30 % der Energie). Ein Fett besteht aus <b>Glycerin und 3 Fettsäuren</b>, einige ungesättigte Fettsäuren sind essenziell.</p>
+<p><b>Eiweisse</b> bilden Enzyme, Strukturen, Motorproteine, Carrier und Antikörper. Bedarf: etwa 1 g/kg pro Tag, gespeichert werden sie nicht. Sie bestehen aus 20 Aminosäuren, davon sind <b>8 essenziell</b>. Tierisches Eiweiss enthält mehr essenzielle Aminosäuren, deshalb kombiniert man pflanzliche und tierische Quellen.</p>
+<p><b>Wasser</b> ist Lösungs-, Transportmittel und Reaktionspartner. Wir setzen täglich 2,5 L um. Von 45 L im Körper liegen 30 L in den Zellen, 12 L zwischen den Zellen und 3 L im Plasma.</p>
+<p><b>Mineralstoffe</b> (knapp 10 g/Tag) sind Baumaterial und wichtig für Nervenerregung, osmotischen Wert und Enzyme: <b>Ca</b> für Knochen, Muskeln und Gerinnung, <b>Na/K</b> für Nerven und Wasserhaushalt, <b>P</b> für Knochen, ATP und DNA, dazu Mg.</p>
+<p><b>Spurenelemente</b> (total etwa 10 g) sind Teil von Enzymen und Hormonen: <b>Eisen</b> im Hämoglobin, <b>Iod</b> im Thyroxin (Mangel: Kropf), <b>Fluor</b> im Zahnschmelz.</p>
+<p><b>Vitamine</b> sind essenziell und wirken meist als Cofaktoren von Enzymen, man braucht nur µg bis mg. Fettlöslich sind <b>E, D, K, A</b> (Eselsbrücke "EDEKA"), wasserlöslich C und B. Vitamin A bildet Sehpurpur (Mangel: Nachtblindheit), C stärkt Abwehr und Bindegewebe (Mangel: <b>Skorbut</b>), D baut Calcium in die Knochen ein (Mangel: <b>Rachitis</b>).</p>
+<p><b>Ballaststoffe</b> wie Cellulose sind unverdaulich, fördern die Verdauung und bremsen den Blutzuckeranstieg.</p>
+</div>
+
+<h3>Fettsäuren und Cholesterin</h3>
+<figure>
+<svg viewBox="0 0 640 210" role="img" aria-label="Anteil gesättigter, einfach und mehrfach ungesättigter Fettsäuren in Butter, Schweinefett, Olivenöl und Sonnenblumenöl">
+<g font-size="13" fill="currentColor">
+<text x="0" y="40">Butterfett</text><text x="0" y="85">Schweinefett</text><text x="0" y="130">Olivenöl</text><text x="0" y="175">Sonnenblumenöl</text></g>
+<g transform="translate(120,22)">
+<rect width="300" height="28" fill="var(--art)"/><rect x="300" width="185" height="28" fill="#e0a000"/><rect x="485" width="15" height="28" fill="#178a4a"/>
+<rect y="45" width="235" height="28" fill="var(--art)"/><rect x="235" y="45" width="225" height="28" fill="#e0a000"/><rect x="460" y="45" width="40" height="28" fill="#178a4a"/>
+<rect y="90" width="80" height="28" fill="var(--art)"/><rect x="80" y="90" width="330" height="28" fill="#e0a000"/><rect x="410" y="90" width="90" height="28" fill="#178a4a"/>
+<rect y="135" width="100" height="28" fill="var(--art)"/><rect x="100" y="135" width="95" height="28" fill="#e0a000"/><rect x="195" y="135" width="305" height="28" fill="#178a4a"/>
+<g font-size="12" font-weight="700" fill="#fff"><text x="8" y="19">60 %</text><text x="8" y="64">47 %</text><text x="8" y="109">16 %</text><text x="8" y="154">20 %</text><text x="88" y="109" fill="#1d1a1b">66 %</text><text x="203" y="154">61 %</text></g>
+<g font-size="12.5" fill="currentColor"><text x="0" y="185" fill="var(--art)" font-weight="700">■ gesättigt</text><text x="110" y="185" fill="#b07d00" font-weight="700">■ einfach ungesättigt</text><text x="290" y="185" fill="#178a4a" font-weight="700">■ mehrfach ungesättigt</text></g>
+</g></svg>
+<figcaption>Tierische Fette sind meist gesättigt und fest, Pflanzenöle meist ungesättigt (C=C) und flüssig. Mindestens 75 % sollten ungesättigt sein.</figcaption>
+</figure>
+<p><b>Cholesterin</b> ist ein Membranlipid und Ausgangsstoff für Hormone, es kommt nur in tierischer Nahrung vor. <b>LDL</b> fördert Arteriosklerose, <b>HDL</b> schützt davor.</p>
+
+<h3>Energiehaushalt</h3>
+<p>Die <b>Zellatmung</b> baut Glucose mit O₂ zu CO₂ und Wasser ab und liefert <b>38 ATP</b>. Die <b>Milchsäuregärung</b> (Muskel ohne O₂) liefert nur <b>2 ATP</b>, dabei häuft sich Milchsäure an. Der <b>Grundumsatz</b> (Ruhe, nüchtern, 20 °C) beträgt etwa <b>100 kJ pro kg und Tag</b>, bei 70 kg also 7000 kJ. Der Gesamtumsatz ist 1,5 bis 2 mal so hoch.</p>
+
+<h3>Wo steckt was drin? Gesunde und weniger gesunde Lieferanten<span class="lz">Lernziel Präsentation "Das richtige Essen"</span></h3>
+<div class="miss"><b>Nicht aus den Unterlagen:</b> Die Präsentation fehlt, darum gilt hier die Schweizer Lebensmittelpyramide.</div>
+<figure>
+<svg viewBox="0 0 640 330" role="img" aria-label="Lebensmittelpyramide: unten Getränke, dann Gemüse und Obst, Getreide und Kartoffeln, Eiweissquellen, Öle und Nüsse, oben Süsses">
+<g stroke="var(--bg)" stroke-width="3">
+<polygon points="320,10 362,70 278,70" fill="#8a3fa0"/>
+<polygon points="278,70 362,70 404,130 236,130" fill="#e0a000"/>
+<polygon points="236,130 404,130 446,190 194,190" fill="var(--art)"/>
+<polygon points="194,190 446,190 488,250 152,250" fill="#b07d3a"/>
+<polygon points="152,250 488,250 530,310 110,310" fill="#178a4a"/>
+<polygon points="110,310 530,310 540,325 100,325" fill="var(--ven)"/>
+</g>
+<g font-size="13" fill="currentColor">
+<text x="380" y="45">Süsses, Salziges, Alkohol: <tspan font-weight="700">massvoll</tspan></text>
+<text x="420" y="105">Öle, Fette, Nüsse <tspan font-weight="700" fill="#b07d00">(Fett)</tspan></text>
+<text x="462" y="165">Milch, Fleisch, Fisch, Ei, Tofu</text><text x="462" y="181" font-weight="700" fill="var(--art)">(Eiweiss)</text>
+<text x="504" y="225">Getreide, Kartoffeln,</text><text x="504" y="241">Hülsenfrüchte <tspan font-weight="700" fill="#b07d3a">(KH)</tspan></text>
+<text x="10" y="285">Gemüse und Obst:</text><text x="10" y="301">5 Portionen/Tag</text>
+<text x="548" y="323">Getränke 1 bis 2 L</text>
+</g></svg>
+<figcaption>Von unten isst man viel, von oben wenig.</figcaption>
+</figure>
+<div class="two">
+<div class="card good"><h4>Gesünder</h4><ul>
+<li><b>Eiweiss:</b> Fisch, Geflügel, Eier, Hülsenfrüchte, Tofu, fettarme Milchprodukte, Nüsse</li>
+<li><b>Fett:</b> Raps-, Olivenöl, Nüsse, Samen, fetter Fisch, Avocado</li>
+<li><b>KH:</b> Vollkorn, Haferflocken, Naturreis, Hülsenfrüchte, Kartoffeln, Gemüse, Obst</li></ul></div>
+<div class="card bad"><h4>Weniger gesund</h4><ul>
+<li><b>Eiweiss:</b> Wurst, Speck, fettes/verarbeitetes Fleisch</li>
+<li><b>Fett:</b> Butter, Rahm, Frittiertes, Chips, Gebäck, Fertiggerichte</li>
+<li><b>KH:</b> Zucker, Süssgetränke, Fruchtsaft, Süssigkeiten, Weissmehl ("leere Kalorien")</li></ul></div>
+</div>
+<p>Den höchsten <b>Eiweissgehalt</b> haben Fleisch (20 bis 22 %) und Fisch (19 %), dann Getreide (14 %), Ei (12 %), Milch (3,5 %), Kartoffeln (2 %) und Obst (unter 1 %).</p>
+<div class="key"><b>Blutzucker:</b> Zucker und Weissmehl "schiessen ins Blut", es wird viel Insulin ausgeschüttet und danach folgt Unterzucker mit Heisshunger. Insulin fördert zudem die Fettspeicherung. Vollkorn und Gemüse "sickern" langsam ins Blut und machen lange satt.</div>
+</section>
+
+<!-- ===================== VERDAUUNG ===================== -->
+<section id="verdauung">
+<h2>Verdauung</h2>
+<h3>Wozu verdauen?<span class="lz">Bedeutung des Verdauungsvorgangs</span></h3>
+<p><b>Makromoleküle</b> (Stärke, Proteine, Fette) sind zu gross für die Darmwand und körperfremd. Die Verdauung zerlegt sie in <b>Bausteine</b> (Glucose, Aminosäuren, Glycerin und Fettsäuren), die im Dünndarm über die Zotten <b>resorbiert</b> und zu körpereigenen Stoffen umgebaut werden. Die <b>mechanische</b> Verdauung (Zähne, Magen, Peristaltik) vergrössert die Oberfläche für die <b>chemische</b> Spaltung durch Enzyme. Glucose und Aminosäuren gelangen über das Blut und die <b>Pfortader</b> zur Leber, Fette vor allem über die <b>Lymphe</b>.</p>
+
+<h3>Enzyme allgemein<span class="lz">Enzyme: Praktikum und Theorie</span></h3>
+<div class="miss"><b>Nicht aus den Unterlagen:</b> Es gibt kein Theorieblatt dazu.</div>
+<ul>
+<li>Enzyme sind <b>Proteine</b> und <b>Biokatalysatoren</b>: Sie beschleunigen Reaktionen und werden nicht verbraucht.</li>
+<li>Sie sind <b>substratspezifisch</b> (Schlüssel-Schloss): Nur das passende Substrat passt ins <b>aktive Zentrum</b>, z. B. spaltet Laktase nur Laktose. Zudem sind sie <b>wirkungsspezifisch</b> und katalysieren nur eine Reaktion.</li>
+<li>Jedes Enzym hat ein <b>Optimum</b> für Temperatur (37 °C) und pH. Hitze zerstört es dauerhaft (<b>Denaturierung</b>), Kälte bremst es nur.</li></ul>
+<figure>
+<svg viewBox="0 0 640 150" role="img" aria-label="Schlüssel-Schloss-Prinzip: Substrat bindet ins aktive Zentrum, wird gespalten, Enzym bleibt unverändert">
+<defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g stroke="currentColor" stroke-width="2">
+<path d="M20,110 h40 v-20 l15,-15 l15,15 v20 h40 v30 h-110 z" fill="var(--ven)" fill-opacity=".25"/>
+<path d="M60,40 l15,15 l15,-15 h40 v-25 h-110 v25 z" fill="#178a4a" fill-opacity=".35"/>
+<path d="M150,90 H195" marker-end="url(#a3)"/>
+<path d="M210,110 h40 v-20 l15,-15 l15,15 v20 h40 v30 h-110 z" fill="var(--ven)" fill-opacity=".25"/>
+<path d="M250,90 l15,-15 l15,15 v-30 h-110" fill="none" stroke="none"/>
+<path d="M235,90 l15,0 l15,-15 l15,15 l15,0 v-30 h-60 z" fill="#178a4a" fill-opacity=".35"/>
+<path d="M340,90 H385" marker-end="url(#a3)"/>
+<path d="M400,110 h40 v-20 l15,-15 l15,15 v20 h40 v30 h-110 z" fill="var(--ven)" fill-opacity=".25"/>
+<path d="M410,45 l15,15 v-35 h-40 v20 z" fill="#178a4a" fill-opacity=".35"/>
+<path d="M490,45 l-15,15 v-35 h40 v20 z" fill="#178a4a" fill-opacity=".35"/>
+</g>
+<g font-size="13" fill="currentColor" text-anchor="middle">
+<text x="75" y="12">Substrat</text><text x="75" y="138" font-weight="700">Enzym</text>
+<text x="265" y="138" font-weight="700">Enzym-Substrat-Komplex</text>
+<text x="455" y="12">Produkte</text><text x="455" y="138" font-weight="700">Enzym unverändert</text>
+<text x="590" y="70">wieder</text><text x="590" y="86">einsatzbereit</text></g>
+</svg>
+</figure>
+<figure>
+<svg viewBox="0 0 640 190" role="img" aria-label="Aktivität in Abhängigkeit von Temperatur mit Optimum bei 37 Grad, und vom pH mit Optima für Pepsin bei 2, Amylase bei 7 und Trypsin bei 8">
+<g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M30,20 V160 H300"/><path d="M350,20 V160 H620"/></g>
+<path d="M30,158 C120,150 160,40 200,35 C220,33 228,80 245,158" fill="none" stroke="var(--art)" stroke-width="3"/>
+<path d="M350,158 C370,150 375,40 390,40 C405,40 410,150 430,158" fill="none" stroke="var(--art)" stroke-width="3"/>
+<path d="M440,158 C460,150 470,45 490,45 C510,45 520,150 540,158" fill="none" stroke="#178a4a" stroke-width="3"/>
+<path d="M470,158 C495,150 505,55 525,55 C545,55 555,150 580,158" fill="none" stroke="var(--ven)" stroke-width="3"/>
+<g font-size="12" fill="currentColor"><text x="165" y="180">Temperatur</text><text x="190" y="28" font-weight="700">37 °C</text><text x="232" y="100">Denaturierung</text><text x="0" y="16">Aktivität</text>
+<text x="480" y="180">pH-Wert</text><text x="370" y="32" fill="var(--art)" font-weight="700">Pepsin 2</text><text x="452" y="38" fill="#178a4a" font-weight="700">Amylase 7</text><text x="530" y="50" fill="var(--ven)" font-weight="700">Trypsin 8</text></g>
+</svg>
+<figcaption>Darum stoppt die Speichel-Amylase im sauren Magen, während Pepsin nur dort arbeitet.</figcaption>
+</figure>
+
+<h3>Verdauungsenzyme: was, wo, wozu<span class="lz">Wie und wo werden KH, Proteine und Lipide verdaut</span></h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Ort</th><th>pH / Saft</th><th>Enzym</th><th>spaltet → zu</th></tr></thead>
+<tbody>
+<tr><td><b>Mund</b></td><td>7, Speichel</td><td class="g">Speichel-Amylase</td><td>Stärke → Maltose (Dextrine)</td></tr>
+<tr><td><b>Speiseröhre</b></td><td></td><td>keins</td><td>Transport durch Peristaltik, Schleim als Gleitmittel</td></tr>
+<tr><td><b>Magen</b></td><td>1 bis 2, Magensaft mit HCl</td><td class="r">Pepsin (aus Pepsinogen, durch HCl aktiviert)</td><td>Proteine → Polypeptide. HCl denaturiert Proteine und tötet Keime</td></tr>
+<tr><td><b>Zwölffingerdarm</b></td><td>ca. 8, Pankreassaft (neutralisiert Magensäure) + Galle</td><td><span class="g">Pankreas-Amylase</span><br><span class="r">Trypsin, Chymotrypsin</span><br><span class="y">Pankreas-Lipase</span></td><td>Stärke → Maltose<br>Proteine → kurze Peptide<br>Fette → Glycerin + Fettsäuren</td></tr>
+<tr><td><b>Galle</b></td><td>7,5 bis 8, aus Leber, gespeichert in Gallenblase</td><td><b>kein Enzym!</b></td><td>emulgiert Fett in feine Tröpfchen</td></tr>
+<tr><td><b>Dünndarm</b></td><td>7 bis 8, Enzyme der Darmwand</td><td><span class="g">Maltase<br>Saccharase<br>Laktase</span><br><span class="r">Peptidasen (Erepsin)</span></td><td>Maltose → Glucose<br>Saccharose → Glucose + Fructose<br>Laktose → Glucose + Galactose<br>Peptide → Aminosäuren. Resorption über Zotten</td></tr>
+<tr><td><b>Dickdarm</b></td><td></td><td>keine</td><td>Wasser und Salze rückresorbieren, Bakterien bauen Ballaststoffe ab, bilden Vitamin K</td></tr>
+</tbody></table></div>
+<p style="font-size:15px">Der <b>Pankreas</b> liefert Enzyme für alle drei Nährstoffe, der Dünndarm ist der Hauptort der Verdauung. Die Magenlipase ist unbedeutend.</p>
+
+<h3>Fettverdauung: Galle als Emulgator</h3>
+<p>Ein <b>Emulgator</b> wie die Galle zerteilt Fett in feine Tröpfchen und vergrössert so die Oberfläche für die Lipase, spaltet aber selbst nichts.</p>
+
+
+<h3>Verdauungsversuche: Ergebnisse und Erklärung</h3>
+<div class="nl">
+<p><b>Stärke:</b> Lange gekautes Brot wird <b>süss</b>, weil Amylase Stärke zu Maltose spaltet. <b>Lugol</b> färbt Stärke blauschwarz; mit Speichel verschwindet die Farbe, mit Wasser bleibt sie. <b>Fehling</b> zeigt reduzierende Zucker: mit Speichel <b>ziegelrot</b>, mit Wasser blau. Auf dem Stärkeagar bleibt die Schrift hell, weil dort die Stärke abgebaut ist.</p>
+<p><b>Fett:</b> Öl und Wasser trennen sich, mit Galle oder Waschmittel entsteht eine <b>Emulsion</b>. In lila Milch (Phenolphthalein, NaOH) setzt Lipase Fettsäuren frei, der pH sinkt und die Milch wird <b>farblos</b>. Mit Galle geht es am schnellsten, ohne Lipase bleibt sie lila.</p>
+<p><b>Protein:</b> Erhitztes Eiweiss wird trüb (denaturiert). Nur mit <b>Pepsin und HCl (pH 1 bis 2)</b> bei 37 °C wird es wieder klar, weil es gespalten wird.</p>
+<p><b>Aufgabe 7:</b> Mit Speichel wird Fehling rot. Mit aufgekochtem Speichel bleibt es blau, weil die Amylase <b>denaturiert</b> ist, ebenso mit Wasser.</p>
+</div>
+</section>
+
+<!-- ===================== BLUT ===================== -->
+<section id="blut">
+<h2>Blut</h2>
+<h3>Zusammensetzung<span class="lz">Sie kennen die Zusammensetzung des Blutes</span></h3>
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-label="Zentrifugiertes Blut: oben 55 Prozent Plasma, dünne weisse Schicht Leukozyten und Thrombozyten, unten 45 Prozent rote Blutkörperchen">
+<path d="M60,20 h70 v230 a35,35 0 0 1 -70,0 z" fill="none" stroke="currentColor" stroke-width="3"/>
+<path d="M62,40 h66 v120 h-66 z" fill="#f2c94c"/>
+<path d="M62,160 h66 v7 h-66 z" fill="#f4f4f4" stroke="#999" stroke-width=".5"/>
+<path d="M62,167 h66 v83 a33,33 0 0 1 -66,0 z" fill="var(--art)"/>
+<g font-size="13" fill="currentColor">
+<path d="M135,100 H170" stroke="currentColor"/><text x="175" y="96" font-weight="700">Plasma ca. 55 %</text><text x="175" y="113">flüssig, gelblich: 90 % Wasser, 8 % Proteine</text><text x="175" y="129">(Albumin, Immunglobuline, Fibrinogen, Lipoproteine),</text><text x="175" y="145">Salze, Glucose, Hormone, Harnstoff</text>
+<path d="M135,164 H170" stroke="currentColor"/><text x="175" y="168" font-weight="700">Leukozyten + Thrombozyten (dünne weisse Schicht)</text>
+<path d="M135,225 H170" stroke="currentColor"/><text x="175" y="221" font-weight="700">Blutzellen ca. 45 %</text><text x="175" y="238">fast nur Erythrozyten (Hämatokrit)</text>
+</g>
+<text x="95" y="295" font-size="12" text-anchor="middle" fill="currentColor">zentrifugiert</text>
+</svg>
+<figcaption>Wir haben etwa 5 L Blut (Theorie: 4,5 L bei 70 kg). Das Theorieblatt nennt 58/42 %, das Schema 55/45 %.</figcaption>
+</figure>
+<div class="key"><b>Serum</b> ist Plasma <b>ohne Fibrinogen</b>. <b>Albumin</b> (60 % der Plasmaproteine) hält Wasser im Blut und transportiert Stoffe. <b>Immunglobuline</b> sind Antikörper, <b>Lipoproteine</b> transportieren Fett und Cholesterin.</div>
+
+<h3>Blutzellen: Steckbriefe<span class="lz">Blutzellen charakterisieren, Steckbrief erstellen</span></h3>
+<p>Alle Blutzellen entstehen im <b>roten Knochenmark</b> (Wirbel, Brustbein, Beckenkamm).</p>
+<div class="cards">
+<div class="card"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="42" ry="42" fill="var(--art)"/><ellipse cx="50" cy="50" rx="20" ry="20" fill="#fff" fill-opacity=".35"/></svg>
+<h4 class="a">Erythrozyten (rote Blutkörperchen)</h4><ul>
+<li>ca. 5 Mio. pro µl</li><li>7,5 µm, bikonkave Scheibe, sehr verformbar</li><li><b>kein Zellkern</b></li><li>voll <b>Hämoglobin</b> (mit Eisen) → O₂-Transport</li><li>leben 100 bis 120 Tage, Abbau in der <b>Milz</b></li></ul></div>
+<div class="card"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#e9d6ef" stroke="#8a3fa0"/><g fill="#8a3fa0"><circle cx="35" cy="40" r="11"/><circle cx="55" cy="35" r="11"/><circle cx="62" cy="58" r="11"/><circle cx="40" cy="64" r="10"/></g><g fill="#8a3fa0" opacity=".5"><circle cx="25" cy="25" r="2.5"/><circle cx="75" cy="30" r="2.5"/><circle cx="78" cy="70" r="2.5"/><circle cx="25" cy="75" r="2.5"/><circle cx="50" cy="85" r="2.5"/></g></svg>
+<h4>Granulozyten</h4><ul><li>häufigste Leukozyten, 10 bis 17 µm</li><li>gelappter Kern, <b>Körnchen (Granula)</b></li><li>fressen Bakterien, aktiv bei <b>Infektion, Entzündung</b></li></ul></div>
+<div class="card"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#e9d6ef" stroke="#8a3fa0"/><path d="M28,40 q22,-20 44,0 q6,14 -8,22 q-14,-8 -28,0 q-14,-8 -8,-22z" fill="#8a3fa0"/></svg>
+<h4>Monozyten (Makrophagen)</h4><ul><li><b>grösste</b> Blutzellen, 12 bis 20 µm</li><li>Kern aus einem einzigen Teil ("mono"), nierenförmig</li><li>"Riesenfresszellen": fressen Erreger und tote Zellen</li></ul></div>
+<div class="card"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="#e9d6ef" stroke="#8a3fa0"/><circle cx="50" cy="50" r="27" fill="#8a3fa0"/></svg>
+<h4>Lymphozyten</h4><ul><li>klein, 7 bis 12 µm, grosser runder Kern</li><li>Depot: <b>Lymphknoten, Milz</b></li><li>bilden <b>Antikörper</b>, haben ein <b>Immungedächtnis</b> (Impfung!)</li></ul></div>
+<div class="card"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#d9a400"><ellipse cx="35" cy="40" rx="14" ry="8"/><ellipse cx="65" cy="55" rx="12" ry="7"/><ellipse cx="45" cy="70" rx="10" ry="6"/></g></svg>
+<h4>Thrombozyten (Blutplättchen)</h4><ul><li>300'000 bis 600'000 pro µl laut Schema (üblicher Normwert 150'000 bis 400'000)</li><li>1 bis 3 µm, scheibenförmig, <b>kernlose Bruchstücke</b> grosser Knochenmarkzellen</li><li><b>Blutstillung und Gerinnung</b></li><li>leben 1 bis 2 Wochen, Abbau Milz/Leber</li></ul></div>
+</div>
+<p><b>Leukozyten</b> ist der Sammelbegriff für Granulo-, Mono- und Lymphozyten. Es gibt 5000 bis 8000 pro µl, nur 5 % davon im Blutstrom. Im Ausstrich kommt etwa <b>1 Leukozyt auf 1000 Erythrozyten</b>.</p>
+<div class="fix">Korrektur zum Schema: Die Zahlen gelten pro <b>µl</b>, nicht pro Liter, und die Granula liegen im Zellplasma, nicht im Kern.</div>
+
+<h3>Blutgerinnung in drei Reaktionen<span class="lz">Blutgerinnung und die drei verschiedenen Reaktionen</span></h3>
+<figure>
+<svg viewBox="0 0 640 330" role="img" aria-label="Drei Reaktionen: Gefässreaktion, Blutstillung durch Thrombozyten, Blutgerinnung mit Prothrombin zu Thrombin und Fibrinogen zu Fibrin">
+<defs><marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g font-size="13" fill="currentColor">
+<rect x="0" y="10" width="200" height="110" rx="10" fill="var(--art)" fill-opacity=".1" stroke="var(--art)"/>
+<text x="12" y="34" font-weight="700" font-size="15">1 Gefässreaktion</text><text x="12" y="56">Gefäss verengt sich</text><text x="12" y="74">(Vasokonstriktion)</text><text x="12" y="92">→ weniger Blutverlust</text><text x="12" y="110" font-size="12">sofort</text>
+<rect x="220" y="10" width="200" height="110" rx="10" fill="#d9a400" fill-opacity=".15" stroke="#d9a400"/>
+<text x="232" y="34" font-weight="700" font-size="15">2 Blutstillung</text><text x="232" y="56">Thrombozyten haften an</text><text x="232" y="74">Wundrand, werden stachlig,</text><text x="232" y="92">verklumpen → <tspan font-weight="700">Pfropf</tspan></text><text x="232" y="110" font-size="12">1 bis 3 Minuten, provisorisch</text>
+<rect x="440" y="10" width="200" height="110" rx="10" fill="var(--ven)" fill-opacity=".1" stroke="var(--ven)"/>
+<text x="452" y="34" font-weight="700" font-size="15">3 Blutgerinnung</text><text x="452" y="56">Fibrinnetz um den Pfropf</text><text x="452" y="74">→ definitiver <tspan font-weight="700">Thrombus</tspan></text><text x="452" y="92">zieht sich zusammen,</text><text x="452" y="110" font-size="12">Narbe entsteht</text>
+</g>
+<g font-size="14" fill="currentColor">
+<text x="20" y="170" font-weight="700">Prothrombin</text><text x="20" y="186" font-size="12">(inaktiv, im Blut)</text>
+<path d="M120,165 H230" stroke="currentColor" stroke-width="2" marker-end="url(#a5)"/><text x="175" y="155" font-size="12" text-anchor="middle">Gerinnungsfaktoren</text><text x="175" y="185" font-size="13" text-anchor="middle" font-weight="700" fill="var(--art)">+ Ca²⁺</text>
+<text x="240" y="170" font-weight="700">Thrombin</text><text x="240" y="186" font-size="12">(aktives Enzym)</text>
+<path d="M275,195 V240" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#a5)"/>
+<text x="20" y="265" font-weight="700">Fibrinogen</text><text x="20" y="281" font-size="12">(löslich, im Plasma)</text>
+<path d="M120,260 H230" stroke="currentColor" stroke-width="2" marker-end="url(#a5)"/><text x="175" y="250" font-size="12" text-anchor="middle">Thrombin</text>
+<text x="240" y="265" font-weight="700">Fibrin</text><text x="240" y="281" font-size="12">(unlösliche Fäden)</text>
+<g stroke="var(--ven)" stroke-width="2" fill="none"><path d="M390,160 l100,80 M400,240 l90,-70 M380,200 h130 M420,150 l30,110 M470,150 l-30,105"/></g>
+<g fill="var(--art)"><circle cx="410" cy="190" r="10"/><circle cx="460" cy="215" r="10"/><circle cx="480" cy="185" r="10"/></g>
+<text x="530" y="200" font-size="12">Fibrinnetz</text><text x="530" y="216" font-size="12">fängt Zellen ein</text>
+</g></svg>
+<figcaption>Citrat oder <b>Oxalat</b> binden Ca²⁺, dann gerinnt Blut nicht. Bei einer <b>Thrombose</b> verstopft ein Gerinnsel ein intaktes Gefäss.</figcaption>
+</figure>
+
+<h3>Isoton, hypoton, hyperton<span class="lz">Isotonisches Medium für Blut</span></h3>
+<figure>
+<svg viewBox="0 0 640 215" role="img" aria-label="Erythrozyten in hypotoner Lösung platzen, in isotoner bleiben sie normal, in hypertoner schrumpfen sie">
+<defs><marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ven)"/></marker></defs>
+<g font-size="13" fill="currentColor" text-anchor="middle">
+<circle cx="105" cy="80" r="48" fill="var(--art)" fill-opacity=".55" stroke="var(--art)" stroke-dasharray="6 4"/>
+<g stroke="var(--ven)" stroke-width="2.5"><path d="M20,80 H50" marker-end="url(#a6)"/><path d="M190,80 H160" marker-end="url(#a6)"/><path d="M105,10 V25" marker-end="url(#a6)"/></g>
+<text x="105" y="152" font-weight="700">hypoton</text><text x="105" y="170">dest. Wasser</text><text x="105" y="188">Wasser strömt ein →</text><text x="105" y="205" font-weight="700">platzt (Hämolyse)</text>
+<ellipse cx="320" cy="80" rx="38" ry="38" fill="var(--art)"/><ellipse cx="320" cy="80" rx="16" ry="16" fill="#fff" fill-opacity=".35"/>
+<text x="320" y="152" font-weight="700">isoton</text><text x="320" y="170">0,9 % NaCl</text><text x="320" y="188">bleibt normal</text>
+<path d="M520,52 l8,10 l10,-6 l2,12 l12,2 l-6,10 l10,8 l-12,4 l2,12 l-12,-2 l-4,12 l-8,-9 l-9,9 l-3,-12 l-12,3 l3,-12 l-12,-4 l9,-8 l-6,-10 l12,-3 l2,-12 l10,6 z" fill="var(--art)"/>
+<g stroke="var(--ven)" stroke-width="2.5"><path d="M495,80 H460" marker-end="url(#a6)"/><path d="M575,80 H610" marker-end="url(#a6)"/></g>
+<text x="535" y="152" font-weight="700">hyperton</text><text x="535" y="170">10 % NaCl</text><text x="535" y="188">Wasser strömt aus →</text><text x="535" y="205" font-weight="700">schrumpft</text>
+</g></svg>
+<figcaption>Im Praktikum wurde nur die Probe mit dest. Wasser klar und die Zeitung lesbar, weil die Zellen platzten.</figcaption>
+</figure>
+<p><b>Isoton</b> heisst gleicher osmotischer Wert wie Plasma, also <b>0,9 % NaCl</b> (physiologische Kochsalzlösung). Die <b>Ringerlösung</b> ist ebenfalls isoton und enthält zusätzlich K⁺ und Ca²⁺. Wasser strömt immer zur höheren Teilchenkonzentration (Osmose).</p>
+
+<h3>Arteriell und venös<span class="lz">Begriffe arteriell und venös</span></h3>
+<p><span class="a">Arterielles</span> Blut ist O₂-reich und hellrot, <span class="v">venöses</span> Blut ist O₂-arm, CO₂-reich und dunkelrot.</p>
+<div class="key">"Arteriell/venös" beschreibt den <b>O₂-Gehalt</b>, "Arterie/Vene" die <b>Richtung</b> (weg vom Herzen oder zum Herzen). Darum führt die <b>Lungenarterie venöses</b> und die <b>Lungenvene arterielles</b> Blut.</div>
+
+<h3>Wozu die Blut-Praktikumsversuche?<span class="lz">Versuche und Erkenntnisse</span></h3>
+<div class="nl">
+<p><b>1 Zentrifugieren:</b> Oben sammelt sich gelbes Plasma ohne Zellen, unten die runden, kernlosen Erythrozyten. Blut besteht also aus Plasma und Zellen.</p>
+<p><b>2 Gerinnung:</b> Oxalatblut bleibt flüssig, nach Zugabe von CaCl₂ gerinnt es und am Holzstab kleben <b>Fibrinfäden</b>. Die Gerinnung braucht also Ca²⁺.</p>
+<p><b>3 Osmose:</b> In dest. Wasser platzen die Zellen (Hämolyse), in 0,9 % NaCl bleiben sie normal, in 10 % NaCl schrumpfen sie.</p>
+<p><b>4 O₂/CO₂:</b> Mit O₂ wird Blut <b>hellrot</b>, mit CO₂ <b>dunkelrot</b> und dickflüssiger, weil Hämoglobin O₂ bindet oder abgibt.</p>
+<p><b>Ausstrich:</b> Man lernt die Zelltypen erkennen und zählt etwa 1 Leukozyten auf 1000 Erythrozyten.</p>
+</div>
+</section>
+
+<!-- ===================== HERZ ===================== -->
+<section id="herz">
+<h2>Herz</h2>
+<h3>Bestandteile des Herzens<span class="lz">Sie kennen die Bestandteile des Herzens</span></h3>
+<p class="note-ab"><b>Bild:</b> Die Nummern beziehen sich auf das Herz-Schema in deinem Arbeitsblatt 1 (Herz und Kreislauf). Achtung: Dort ist die rechte Herzhälfte links.</p>
+<ol style="columns:2;column-gap:20px;font-size:15.5px">
+<li>rechter Vorhof</li><li>obere Hohlvene</li><li>Aorta(bogen)</li><li>Lungenarterie</li><li>Lungenvene</li><li>linker Vorhof</li><li>Taschenklappe (Aortenklappe)</li><li>Segelklappe</li><li>Herzscheidewand</li><li>linke Herzkammer</li></ol>
+<ul>
+<li>Die <b>Herzscheidewand</b> trennt die rechte (venöse) von der linken (arteriellen) Hälfte, jede hat einen <b>Vorhof</b> und eine <b>Kammer</b>.</li>
+<li><b>Segelklappen</b> liegen zwischen Vorhof und Kammer und hängen an <b>Sehnenfäden</b> und <b>Papillarmuskeln</b>. <b>Taschenklappen</b> (je 3 Taschen) liegen zwischen Kammer und Arterie.</li>
+<li>Die <b>Herzkranzgefässe</b> entspringen der Aorta und versorgen den Herzmuskel. Der <b>Herzbeutel</b> ermöglicht reibungsloses Schlagen.</li>
+<li>Die <b>linke Kammerwand ist dicker</b>, weil sie gegen hohen Widerstand in den ganzen Körper pumpt.</li>
+<li>70 Schläge pro Minute mal 70 ml ergeben etwa <b>5 L/min</b> (Herzzeitvolumen).</li></ul>
+
+<h3>Herzzyklus: 4 Phasen, Systole und Diastole<span class="lz">4 Phasen erkennen, Diastole und Systole</span></h3>
+<figure>
+<svg viewBox="0 0 680 290" role="img" aria-label="Die vier Phasen des Herzzyklus mit Klappenstellung"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><g transform="translate(0,0)"><rect x="20" y="25" width="62" height="48" rx="14" fill="none" fill-opacity="0" stroke="currentColor" stroke-width="2"/><text x="51" y="20" font-size="11" text-anchor="middle" fill="currentColor">Vorhof</text><path d="M18,84 H118 V142 Q68,176 18,142 Z" fill="var(--art)" fill-opacity="0.85" stroke="currentColor" stroke-width="2"/><text x="60" y="176" font-size="11" text-anchor="middle" fill="currentColor">Kammer</text><path d="M94,84 V8 M116,84 V8" stroke="currentColor" stroke-width="2" fill="none"/><text x="128" y="30" font-size="10" fill="currentColor" transform="rotate(90 128 30)">Arterie</text><path d="M24,80 H78" stroke="#178a4a" stroke-width="4"/><path d="M94,82 L105,90 L116,82" stroke="#e0a000" stroke-width="4" fill="none"/><text x="68" y="204" font-size="14" font-weight="700" text-anchor="middle" fill="currentColor">1. Anspannung</text><text x="68" y="222" font-size="11.5" text-anchor="middle" fill="currentColor">Segel zu · Taschen zu</text><text x="68" y="237" font-size="11.5" text-anchor="middle" fill="currentColor">Druck steigt (1. Ton)</text></g><g transform="translate(170,0)"><rect x="20" y="25" width="62" height="48" rx="14" fill="var(--art)" fill-opacity="0.85" stroke="currentColor" stroke-width="2"/><text x="51" y="20" font-size="11" text-anchor="middle" fill="currentColor">Vorhof</text><path d="M18,84 H118 V122 Q68,156 18,122 Z" fill="var(--art)" fill-opacity="0.5" stroke="currentColor" stroke-width="2"/><text x="60" y="176" font-size="11" text-anchor="middle" fill="currentColor">Kammer</text><path d="M94,84 V8 M116,84 V8" stroke="currentColor" stroke-width="2" fill="none"/><text x="128" y="30" font-size="10" fill="currentColor" transform="rotate(90 128 30)">Arterie</text><path d="M24,80 H78" stroke="#178a4a" stroke-width="4"/><path d="M95,84 L97,66 M115,84 L113,66" stroke="#e0a000" stroke-width="4"/><path d="M105,120 V30" stroke="currentColor" stroke-width="2.5" marker-end="url(#ah)"/><text x="68" y="204" font-size="14" font-weight="700" text-anchor="middle" fill="currentColor">2. Austreibung</text><text x="68" y="222" font-size="11.5" text-anchor="middle" fill="currentColor">Segel zu · Taschen offen</text><text x="68" y="237" font-size="11.5" text-anchor="middle" fill="currentColor">Blut → Arterie</text></g><g transform="translate(340,0)"><rect x="20" y="25" width="62" height="48" rx="14" fill="var(--art)" fill-opacity="0.85" stroke="currentColor" stroke-width="2"/><text x="51" y="20" font-size="11" text-anchor="middle" fill="currentColor">Vorhof</text><path d="M18,84 H118 V122 Q68,156 18,122 Z" fill="var(--art)" fill-opacity="0.25" stroke="currentColor" stroke-width="2"/><text x="60" y="176" font-size="11" text-anchor="middle" fill="currentColor">Kammer</text><path d="M94,84 V8 M116,84 V8" stroke="currentColor" stroke-width="2" fill="none"/><text x="128" y="30" font-size="10" fill="currentColor" transform="rotate(90 128 30)">Arterie</text><path d="M24,80 H78" stroke="#178a4a" stroke-width="4"/><path d="M94,82 L105,90 L116,82" stroke="#e0a000" stroke-width="4" fill="none"/><text x="68" y="204" font-size="14" font-weight="700" text-anchor="middle" fill="currentColor">3. Entspannung</text><text x="68" y="222" font-size="11.5" text-anchor="middle" fill="currentColor">Segel zu · Taschen zu</text><text x="68" y="237" font-size="11.5" text-anchor="middle" fill="currentColor">(2. Ton) Vorhof füllt sich</text></g><g transform="translate(510,0)"><rect x="20" y="25" width="62" height="48" rx="14" fill="var(--art)" fill-opacity="0.85" stroke="currentColor" stroke-width="2"/><text x="51" y="20" font-size="11" text-anchor="middle" fill="currentColor">Vorhof</text><path d="M18,84 H118 V122 Q68,156 18,122 Z" fill="var(--art)" fill-opacity="0.6" stroke="currentColor" stroke-width="2"/><text x="60" y="176" font-size="11" text-anchor="middle" fill="currentColor">Kammer</text><path d="M94,84 V8 M116,84 V8" stroke="currentColor" stroke-width="2" fill="none"/><text x="128" y="30" font-size="10" fill="currentColor" transform="rotate(90 128 30)">Arterie</text><path d="M24,80 L36,98 M78,80 L66,98" stroke="#178a4a" stroke-width="4"/><path d="M94,82 L105,90 L116,82" stroke="#e0a000" stroke-width="4" fill="none"/><path d="M51,60 V112" stroke="currentColor" stroke-width="2.5" marker-end="url(#ah)"/><text x="68" y="204" font-size="14" font-weight="700" text-anchor="middle" fill="currentColor">4. Füllung</text><text x="68" y="222" font-size="11.5" text-anchor="middle" fill="currentColor">Segel offen · Taschen zu</text><text x="68" y="237" font-size="11.5" text-anchor="middle" fill="currentColor">Blut → Kammer</text></g><path d="M5,262 H320" stroke="var(--art)" stroke-width="5"/><text x="162" y="282" font-size="13" font-weight="700" text-anchor="middle" fill="var(--art)">SYSTOLE (Kammer kontrahiert)</text><path d="M345,262 H675" stroke="var(--ven)" stroke-width="5"/><text x="510" y="282" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ven)">DIASTOLE (Kammer erschlafft)</text></svg>
+<figcaption>Grün ist die Segel-, gelb die Taschenklappe. Die Klappen bewegen sich passiv durch Druckunterschiede.</figcaption>
+</figure>
+<div class="key">In der <b>Systole</b> ziehen sich die Kammern zusammen (Anspannung, Austreibung), in der <b>Diastole</b> erschlaffen sie (Entspannung, Füllung).<br>So erkennst du die Phase: Sind <b>alle Klappen zu</b>, ist es Anspannung (Kammer voll) oder Entspannung (Kammer leer). Sind die <b>Taschen offen</b>, ist es Austreibung, sind die <b>Segel offen</b>, Füllung.<br>Der 1. Herzton entsteht bei der Kontraktion (Segel schliessen), der 2. beim Schliessen der Taschenklappen.</div>
+<p>Bei 180 Schlägen pro Minute bleibt nur 1/3 s pro Zyklus, noch schneller füllen sich die Kammern nicht mehr genug.</p>
+</section>
+
+<!-- ===================== KREISLAUF ===================== -->
+<section id="kreislauf">
+<h2>Kreislauf und Gefässe</h2>
+<h3>Körper- und Lungenkreislauf, wichtige Gefässe<span class="lz">Alle wichtigen Gefässe inkl. Pfortader; wo fliesst arterielles, wo venöses Blut</span></h3>
+<figure>
+<svg viewBox="0 0 640 470" role="img" aria-label="Kreislaufschema: rechtes Herz pumpt venöses Blut über die Lungenarterie in die Lunge, Lungenvene bringt arterielles Blut zum linken Herz, Aorta verteilt es auf die Organe, Hohlvenen bringen es zurück; Darmblut fliesst über die Pfortader zur Leber">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--art)"/></marker>
+<marker id="av" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ven)"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a3fa0"/></marker></defs>
+<g fill="none" stroke-width="5">
+<!-- Venen links x=110 -->
+<path d="M200,40 H110 V178 H238" stroke="var(--ven)"/>
+<path d="M110,455 V182" stroke="var(--ven)"/>
+<path d="M110,80 V128" stroke="var(--ven)" marker-end="url(#av)"/>
+<path d="M110,330 V290" stroke="var(--ven)" marker-end="url(#av)"/>
+<!-- Arterien rechts x=530 -->
+<path d="M402,178 H530 V40 H440" stroke="var(--art)"/>
+<path d="M530,182 V455" stroke="var(--art)"/>
+<path d="M530,300 V340" stroke="var(--art)" marker-end="url(#ar)"/>
+<path d="M530,120 V80" stroke="var(--art)" marker-end="url(#ar)"/>
+<!-- Lunge -->
+<path d="M270,165 V110 V100" stroke="var(--ven)" marker-end="url(#av)"/>
+<path d="M370,100 V160" stroke="var(--art)" marker-end="url(#ar)"/>
+<!-- Organe Arterien -->
+<path d="M530,255 H452" stroke="var(--art)" marker-end="url(#ar)"/>
+<path d="M530,325 H452" stroke="var(--art)" marker-end="url(#ar)"/>
+<path d="M530,385 H452" stroke="var(--art)" marker-end="url(#ar)"/>
+<path d="M530,440 H452" stroke="var(--art)" marker-end="url(#ar)"/>
+<!-- Organe Venen -->
+<path d="M188,255 H110" stroke="var(--ven)"/>
+<path d="M188,385 H110" stroke="var(--ven)"/>
+<path d="M188,440 H110" stroke="var(--ven)"/>
+<!-- Pfortader -->
+<path d="M200,312 C170,300 170,285 200,272" stroke="#8a3fa0" marker-end="url(#ap)"/>
+</g>
+<g stroke="currentColor" stroke-width="1.5">
+<rect x="200" y="20" width="240" height="40" rx="10" fill="var(--card)"/>
+<rect x="230" y="62" width="180" height="40" rx="18" fill="var(--card)"/>
+<rect x="240" y="150" width="80" height="50" rx="8" fill="var(--ven)" fill-opacity=".25"/>
+<rect x="320" y="150" width="80" height="50" rx="8" fill="var(--art)" fill-opacity=".25"/>
+<rect x="190" y="235" width="260" height="40" rx="10" fill="var(--card)"/>
+<rect x="190" y="305" width="260" height="40" rx="10" fill="var(--card)"/>
+<rect x="190" y="365" width="260" height="40" rx="10" fill="var(--card)"/>
+<rect x="190" y="420" width="260" height="40" rx="10" fill="var(--card)"/>
+</g>
+<g font-size="13" fill="currentColor" text-anchor="middle">
+<text x="320" y="45" font-weight="700">Kopf und Arme</text>
+<text x="320" y="87" font-weight="700">Lunge</text>
+<text x="280" y="172" font-weight="700">rechtes</text><text x="280" y="189" font-weight="700">Herz</text>
+<text x="360" y="172" font-weight="700">linkes</text><text x="360" y="189" font-weight="700">Herz</text>
+<text x="320" y="260" font-weight="700">Leber</text>
+<text x="320" y="330" font-weight="700">Darm (Magen, Milz)</text>
+<text x="320" y="390" font-weight="700">Nieren</text>
+<text x="320" y="445" font-weight="700">Beine</text>
+</g>
+<g font-size="12" fill="currentColor">
+<text x="10" y="100">obere</text><text x="10" y="114">Hohlvene</text>
+<text x="10" y="300">untere</text><text x="10" y="314">Hohlvene</text>
+<text x="545" y="100">Halsschlag-</text><text x="545" y="114">ader</text>
+<text x="545" y="215">Aorta</text>
+<text x="545" y="250" font-size="11">Leberarterie</text>
+<text x="545" y="320" font-size="11">Darmarterie</text>
+<text x="545" y="380" font-size="11">Nierenarterie</text>
+<text x="545" y="435" font-size="11">Beinarterie</text>
+<text x="122" y="250" font-size="11">Lebervene</text>
+<text x="122" y="380" font-size="11">Nierenvene</text>
+<text x="122" y="435" font-size="11">Beinvene</text>
+<text x="262" y="128" fill="var(--ven)" font-weight="700" text-anchor="end">Lungenarterie</text><text x="262" y="143" fill="var(--ven)" font-size="11" text-anchor="end">(venöses Blut!)</text>
+<text x="380" y="130" fill="var(--art)" font-weight="700">Lungenvene</text><text x="380" y="144" fill="var(--art)" font-size="11">(arterielles Blut!)</text>
+<text x="122" y="290" fill="#8a3fa0" font-weight="700">Pfortader</text>
+</g></svg>
+<figcaption><span class="a">Rot ist arteriell</span>, <span class="v">blau venös</span>.</figcaption>
+</figure>
+<div class="key">Die <b>Pfortader</b> ist eine <b>Vene</b>. Sie bringt nährstoffreiches, O₂-armes Blut von Darm, Magen, Milz und Pankreas zuerst zur <b>Leber</b>, die speichert, umbaut und entgiftet. Danach fliesst es über die Lebervene in die untere Hohlvene.</div>
+<ul>
+<li><b>Arterien</b> führen vom Herzen weg: Aorta, Lungenarterie, Halsschlagadern, Schlüsselbeinarterien, Herzkranzarterien sowie Leber-, Darm-, Nieren- und Becken-/Beinarterien.</li>
+<li><b>Venen</b> führen zum Herzen: obere und untere Hohlvene, Lungenvenen, Pfortader, Lebervene, Nieren- und Beinvenen.</li>
+<li>Im <b>Lungenkreislauf</b> fliesst Blut von der rechten Kammer über die Lungenarterie zur Lunge und über die Lungenvenen zum linken Vorhof.</li>
+<li>Im <b>Körperkreislauf</b> fliesst es von der linken Kammer über Aorta, Arterien und Arteriolen in die <b>Kapillaren</b> und über Venen und Hohlvenen zum rechten Vorhof.</li>
+<li>Die <b>Kapillaren</b> (5 bis 10 µm) haben einen riesigen Gesamtquerschnitt, darum fliesst das Blut dort langsam und tauscht O₂, CO₂, Nährstoffe und Abfälle aus.</li></ul>
+
+<h3>Bau von Arterien und Venen<span class="lz">Unterschiedlicher Bau von Arterien und Venen</span></h3>
+<figure>
+<svg viewBox="0 0 640 200" role="img" aria-label="Querschnitt: Arterie mit dicker muskulöser Wand und kleinem Lumen, Vene mit dünner Wand, grossem Lumen und Venenklappe">
+<circle cx="120" cy="90" r="70" fill="var(--art)" fill-opacity=".85"/><circle cx="120" cy="90" r="44" fill="var(--card)"/><circle cx="120" cy="90" r="38" fill="var(--art)" fill-opacity=".35"/>
+<path d="M370,40 q60,-15 110,5 q30,40 5,90 q-60,25 -115,0 q-25,-45 0,-95z" fill="var(--ven)" fill-opacity=".85"/><path d="M378,48 q55,-12 98,4 q25,36 3,80 q-52,20 -102,0 q-20,-40 1,-84z" fill="var(--ven)" fill-opacity=".3" stroke="var(--card)" stroke-width="4"/>
+<path d="M378,90 q40,25 46,-2 q6,27 52,2" fill="none" stroke="currentColor" stroke-width="2"/>
+<g font-size="13" fill="currentColor" text-anchor="middle"><text x="120" y="185" font-weight="700">Arterie</text><text x="425" y="185" font-weight="700">Vene</text></g>
+<g font-size="12" fill="currentColor"><text x="200" y="60">dicke Wand: Muskeln</text><text x="200" y="76">+ elastische Fasern</text><text x="200" y="100">rund, kleineres Lumen</text><text x="200" y="124">hoher Druck, stossweise</text>
+<text x="505" y="60">dünne Wand</text><text x="505" y="80">grosses Lumen,</text><text x="505" y="96">fällt zusammen</text><text x="505" y="120"><tspan font-weight="700">Venenklappen</tspan></text><text x="505" y="136">niedriger Druck</text></g>
+</svg>
+</figure>
+
+<h3>Wie kommt das Blut gegen die Schwerkraft zurück?<span class="lz">Mechanismen des venösen Rückflusses</span></h3>
+<figure>
+<svg viewBox="0 0 640 260" role="img" aria-label="Muskelpumpe: kontrahierter Muskel drückt Vene zusammen, Venenklappen lassen Blut nur nach oben fliessen; arteriovenöse Kopplung: Pulswelle der Arterie drückt auf Nachbarvene">
+<defs><marker id="a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ven)"/></marker></defs>
+<g>
+<path d="M60,20 V240 M100,20 V240" stroke="var(--ven)" stroke-width="3"/>
+<path d="M62,180 l18,-16 l18,16" fill="none" stroke="currentColor" stroke-width="3"/>
+<path d="M62,70 l18,-16 l18,16" fill="none" stroke="currentColor" stroke-width="3"/>
+<path d="M80,150 V90" stroke="var(--ven)" stroke-width="3" marker-end="url(#a7)"/>
+<ellipse cx="25" cy="125" rx="22" ry="55" fill="var(--art)" fill-opacity=".35"/>
+<ellipse cx="135" cy="125" rx="22" ry="55" fill="var(--art)" fill-opacity=".35"/>
+<text x="80" y="256" font-size="13" text-anchor="middle" fill="currentColor" font-weight="700">Muskelpumpe + Klappen</text>
+</g>
+<g>
+<path d="M280,20 V240 M310,20 V240" stroke="var(--ven)" stroke-width="3"/>
+<path d="M282,190 l13,-12 l13,12" fill="none" stroke="currentColor" stroke-width="3"/>
+<path d="M282,70 l13,-12 l13,12" fill="none" stroke="currentColor" stroke-width="3"/>
+<path d="M325,20 V240 M345,20 V240" stroke="var(--art)" stroke-width="3"/>
+<path d="M325,120 q10,-14 20,0 q-10,14 -20,0" fill="var(--art)"/>
+<path d="M295,160 V95" stroke="var(--ven)" stroke-width="3" marker-end="url(#a7)"/>
+<text x="312" y="256" font-size="13" text-anchor="middle" fill="currentColor" font-weight="700">arteriovenöse Kopplung</text>
+</g>
+<g font-size="13" fill="currentColor">
+<text x="400" y="40" font-weight="700">1 Venenklappen</text><text x="400" y="56">Ventile, verhindern Rückfluss</text>
+<text x="400" y="90" font-weight="700">2 Muskelpumpe</text><text x="400" y="106">kontrahierende Skelettmuskeln</text><text x="400" y="122">drücken die Vene zusammen</text>
+<text x="400" y="156" font-weight="700">3 arteriovenöse Kopplung</text><text x="400" y="172">Pulswelle der Nachbararterie</text><text x="400" y="188">drückt auf die Vene</text>
+<text x="400" y="222" font-weight="700">4 Sog der Vorhöfe</text><text x="400" y="238">im Herzen</text>
+</g></svg>
+<figcaption>Bei der <b>Muskelpumpe</b> drücken arbeitende Skelettmuskeln die Venen zusammen, bei der <b>arteriovenösen Kopplung</b> drückt die Pulswelle der Nachbararterie auf die Vene. Die Klappen lassen das Blut nur Richtung Herz fliessen. Schliessen die Venenklappen nicht mehr, staut sich das Blut und es entstehen <b>Krampfadern</b>.</figcaption>
+</figure>
+
+<h3>Windkesselfunktion<span class="lz">Was Windkesselfunktion bedeutet</span></h3>
+<figure>
+<svg viewBox="0 0 640 170" role="img" aria-label="Systole: Aorta wird gedehnt und speichert Blut; Diastole: Aortenwand zieht sich zusammen und schiebt Blut weiter">
+<defs><marker id="a8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g stroke="currentColor" stroke-width="2.5" fill="var(--art)" fill-opacity=".3">
+<path d="M20,55 H90 C110,25 200,25 220,55 H280 V95 H220 C200,125 110,125 90,95 H20 Z"/>
+<path d="M340,62 H600 V88 H340 Z"/></g>
+<path d="M30,75 H70" stroke="currentColor" stroke-width="2" marker-end="url(#a8)"/><path d="M230,75 H270" stroke="currentColor" stroke-width="2" marker-end="url(#a8)"/>
+<path d="M440,75 H560" stroke="currentColor" stroke-width="2" marker-end="url(#a8)"/>
+<path d="M330,62 l10,0 l-5,26 z" fill="#e0a000"/>
+<g font-size="13" fill="currentColor" text-anchor="middle">
+<text x="150" y="150" font-weight="700">Systole: Aorta wird gedehnt, speichert Blut</text>
+<text x="470" y="40">Taschenklappe zu</text>
+<text x="470" y="150" font-weight="700">Diastole: Wand federt zurück, schiebt Blut weiter</text></g>
+</svg>
+<figcaption>So wird aus dem stossweisen Auswurf ein <b>gleichmässiger Fluss</b> mit kleineren Druckspitzen. Im Alter werden die Arterien steifer und der systolische Druck steigt.</figcaption>
+</figure>
+
+<h3>Druck in den Gefässen<span class="lz">Druckverhältnisse in den verschiedenen Gefässen (Abb. 3)</span></h3>
+<figure>
+<svg viewBox="0 0 640 230" role="img" aria-label="Blutdruck fällt von linker Kammer 120 zu 10 über Aorta 120 zu 80, Arteriolen 70 bis 30, Kapillaren rund 20, bis Hohlvenen 2 bis 4 mmHg; Schwankung verschwindet in den Arteriolen">
+<g transform="scale(1.8,1)">
+<g stroke="var(--line)" stroke-width=".6"><path d="M0,175 H340"/><path d="M0,83 H340"/><path d="M0,37 H340"/></g>
+<polyline points="0.0,100.2 1.0,69.8 2.0,46.8 3.0,37.1 4.0,43.0 5.0,63.1 6.0,92.3 7.0,123.5 8.0,149.0 9.0,162.4 10.0,160.4 11.0,143.5 12.0,116.0 13.0,84.5 14.0,57.0 15.0,40.1 16.0,38.1 17.0,51.5 18.0,77.0 19.0,108.2 20.0,137.4 21.0,157.5 22.0,163.4 23.0,153.7 24.0,130.7 25.0,100.3 26.0,69.8 27.0,46.8 28.0,37.1 29.0,43.0 30.0,63.1 31.0,92.3 32.0,123.5 33.0,149.0 34.0,162.4 35.0,160.4 36.0,143.5 37.0,116.0 38.0,84.5 39.0,57.0 40.0,40.1" fill="none" stroke="var(--art)" stroke-width="1.6"/>
+<polyline points="40.0,60.0 41.2,46.5 42.5,38.1 43.8,38.1 45.0,46.5 46.2,60.0 47.5,73.5 48.8,81.9 50.0,81.9 51.2,73.5 52.5,60.0 53.8,46.5 55.0,38.1 56.2,38.1 57.5,46.5 58.8,60.0 60.0,73.5 61.2,81.9 62.5,81.9 63.8,73.5 65.0,60.0 66.2,46.5 67.5,38.1 68.8,38.1 70.0,46.5 71.2,60.0 72.5,73.5 73.8,81.9 75.0,81.9 76.2,73.5 77.5,60.0 78.8,46.5 80.0,38.1 81.2,38.1 82.5,46.5 83.8,60.0 85.0,73.5 86.2,81.9 87.5,81.9 88.8,73.5 90.0,60.0 90.0,60.0 91.2,43.2 92.5,32.9 93.8,33.1 95.0,43.6 96.2,60.4 97.5,77.1 98.8,87.4 100.0,87.4 101.2,77.2 102.5,60.7 103.8,44.4 105.0,34.3 106.2,34.5 107.5,44.7 108.8,61.1 110.0,77.4 111.2,87.4 112.5,87.4 113.8,77.5 115.0,61.4 116.2,45.5 117.5,35.7 118.8,35.9 120.0,45.8 121.2,61.8 122.5,77.7 123.8,87.4 125.0,87.4 126.2,77.8 127.5,62.2 128.8,46.6 130.0,37.1 131.2,37.3 132.5,47.0 133.8,62.5 135.0,78.0 136.2,87.5 137.5,87.5 138.8,78.1 140.0,62.9 140.0,114.6 141.2,103.7 142.5,97.5 143.8,98.5 145.0,106.2 146.2,117.9 147.5,129.1 148.8,135.9 150.0,136.2 151.2,130.4 152.5,121.1 153.8,112.2 155.0,107.3 156.2,108.3 157.5,114.8 158.8,124.3 160.0,133.4 161.2,139.0 162.5,139.3 163.8,134.7 165.0,127.6 166.2,120.8 167.5,117.2 168.8,118.2 170.0,123.4 171.2,130.8 172.5,137.8 173.8,142.0 175.0,142.3 176.2,139.1 177.5,134.0 178.8,129.4 180.0,127.1 181.2,128.1 182.5,132.0 183.8,137.3 185.0,142.1 186.2,145.1 187.5,145.4 188.8,143.4 190.0,140.5 190.0,147.4 191.2,147.6 192.5,147.8 193.8,148.0 195.0,148.3 196.2,148.5 197.5,148.7 198.8,148.9 200.0,149.1 201.2,149.3 202.5,149.6 203.8,149.8 205.0,150.0 206.2,150.2 207.5,150.4 208.8,150.6 210.0,150.8 211.2,151.1 212.5,151.3 213.8,151.5 215.0,151.7 216.2,151.9 217.5,152.1 218.8,152.4 220.0,152.6 221.2,152.8 222.5,153.0 223.8,153.2 225.0,153.4 226.2,153.7 227.5,153.9 228.8,154.1 230.0,154.3 231.2,154.5 232.5,154.7 233.8,154.9 235.0,155.2 236.2,155.4 237.5,155.6 238.8,155.8 240.0,156.0 240.0,161.2 241.2,161.4 242.5,161.5 243.8,161.7 245.0,161.9 246.2,162.1 247.5,162.2 248.8,162.4 250.0,162.6 251.2,162.8 252.5,162.9 253.8,163.1 255.0,163.3 256.2,163.4 257.5,163.6 258.8,163.8 260.0,164.0 261.2,164.1 262.5,164.3 263.8,164.5 265.0,164.7 266.2,164.8 267.5,165.0 268.8,165.2 270.0,165.3 271.2,165.5 272.5,165.7 273.8,165.9 275.0,166.0 276.2,166.2 277.5,166.4 278.8,166.5 280.0,166.7 281.2,166.9 282.5,167.1 283.8,167.2 285.0,167.4 286.2,167.6 287.5,167.8 288.8,167.9 290.0,168.1 290.0,170.4 291.0,170.4 292.0,170.5 293.0,170.5 294.0,170.5 295.0,170.5 296.0,170.6 297.0,170.6 298.0,170.6 299.0,170.7 300.0,170.7 301.0,170.7 302.0,170.7 303.0,170.8 304.0,170.8 305.0,170.8 306.0,170.9 307.0,170.9 308.0,170.9 309.0,170.9 310.0,171.0 311.0,171.0 312.0,171.0 313.0,171.1 314.0,171.1 315.0,171.1 316.0,171.1 317.0,171.2 318.0,171.2 319.0,171.2 320.0,171.3 321.0,171.3 322.0,171.3 323.0,171.3 324.0,171.4 325.0,171.4 326.0,171.4 327.0,171.5 328.0,171.5 329.0,171.5 330.0,171.6" fill="none" stroke="var(--art)" stroke-width="1.6"/>
+<g stroke="currentColor" stroke-width=".5" stroke-dasharray="2 2"><path d="M40,10 V180"/><path d="M140,10 V180"/><path d="M190,10 V180"/><path d="M240,10 V180"/><path d="M290,10 V180"/></g>
+</g>
+<g font-size="11.5" fill="currentColor" text-anchor="middle">
+<text x="36" y="200">li. Kammer</text><text x="36" y="214">120/10</text>
+<text x="162" y="200">Aorta, Arterien</text><text x="162" y="214">120/80</text>
+<text x="297" y="200">Arteriolen</text><text x="297" y="214">70 bis 30</text>
+<text x="387" y="200">Kapillaren</text><text x="387" y="214">ca. 20</text>
+<text x="477" y="200">Venen</text><text x="477" y="214">ca. 10</text>
+<text x="558" y="200">Hohlvenen</text><text x="558" y="214">2 bis 4</text></g>
+<g font-size="11" fill="currentColor"><text x="4" y="80">80</text><text x="4" y="34">120</text><text x="4" y="172">0</text><text x="590" y="20">mmHg</text></g>
+</svg>
+<figcaption>Am stärksten fällt der Druck in den <b>Arteriolen</b>, dort verschwindet auch der Puls. In der Aorta beträgt er im Mittel 100, im Lungenkreislauf 20/10 mmHg.</figcaption>
+</figure>
+</section>
+
+<!-- ===================== BLUTDRUCK ===================== -->
+<section id="blutdruck">
+<h2>Blutdruck und Puls</h2>
+<p>Der <b>Blutdruck</b> ist die Kraft des Blutes auf die Wand grosser Arterien. Er hängt von Herzzeitvolumen, Blutvolumen und Gefässwiderstand ab und wird als <b>systolisch/diastolisch</b> angegeben, z. B. 120/80 mmHg.</p>
+
+<h3>Messen: warum und wie<span class="lz">Wie man den Blutdruck messen kann</span></h3>
+<figure>
+<svg viewBox="0 0 640 260" role="img" aria-label="Manschettendruck sinkt langsam; erstes Geräusch beim systolischen Wert 120, Geräusche verschwinden beim diastolischen Wert 80">
+<g transform="scale(2,1)" fill="none">
+<polyline points="20,80.0 21,75.1 22,70.5 23,66.3 24,62.8 25,60.2 26,58.6 27,58.0 28,58.6 29,60.2 30,62.8 31,66.3 32,70.5 33,75.1 34,80.0 35,84.9 36,89.5 37,93.7 38,97.2 39,99.8 40,101.4 41,102.0 42,101.4 43,99.8 44,97.2 45,93.7 46,89.5 47,84.9 48,80.0 49,75.1 50,70.5 51,66.3 52,62.8 53,60.2 54,58.6 55,58.0 56,58.6 57,60.2 58,62.8 59,66.3 60,70.5 61,75.1 62,80.0 63,84.9 64,89.5 65,93.7 66,97.2 67,99.8 68,101.4 69,102.0 70,101.4 71,99.8 72,97.2 73,93.7 74,89.5 75,84.9 76,80.0 77,75.1 78,70.5 79,66.3 80,62.8 81,60.2 82,58.6 83,58.0 84,58.6 85,60.2 86,62.8 87,66.3 88,70.5 89,75.1 90,80.0 91,84.9 92,89.5 93,93.7 94,97.2 95,99.8 96,101.4 97,102.0 98,101.4 99,99.8 100,97.2 101,93.7 102,89.5 103,84.9 104,80.0 105,75.1 106,70.5 107,66.3 108,62.8 109,60.2 110,58.6 111,58.0 112,58.6 113,60.2 114,62.8 115,66.3 116,70.5 117,75.1 118,80.0 119,84.9 120,89.5 121,93.7 122,97.2 123,99.8 124,101.4 125,102.0 126,101.4 127,99.8 128,97.2 129,93.7 130,89.5 131,84.9 132,80.0 133,75.1 134,70.5 135,66.3 136,62.8 137,60.2 138,58.6 139,58.0 140,58.6 141,60.2 142,62.8 143,66.3 144,70.5 145,75.1 146,80.0 147,84.9 148,89.5 149,93.7 150,97.2 151,99.8 152,101.4 153,102.0 154,101.4 155,99.8 156,97.2 157,93.7 158,89.5 159,84.9 160,80.0 161,75.1 162,70.5 163,66.3 164,62.8 165,60.2 166,58.6 167,58.0 168,58.6 169,60.2 170,62.8 171,66.3 172,70.5 173,75.1 174,80.0 175,84.9 176,89.5 177,93.7 178,97.2 179,99.8 180,101.4 181,102.0 182,101.4 183,99.8 184,97.2 185,93.7 186,89.5 187,84.9 188,80.0 189,75.1 190,70.5 191,66.3 192,62.8 193,60.2 194,58.6 195,58.0 196,58.6 197,60.2 198,62.8 199,66.3 200,70.5 201,75.1 202,80.0 203,84.9 204,89.5 205,93.7 206,97.2 207,99.8 208,101.4 209,102.0 210,101.4 211,99.8 212,97.2 213,93.7 214,89.5 215,84.9 216,80.0 217,75.1 218,70.5 219,66.3 220,62.8 221,60.2 222,58.6 223,58.0 224,58.6 225,60.2 226,62.8 227,66.3 228,70.5 229,75.1 230,80.0 231,84.9 232,89.5 233,93.7 234,97.2 235,99.8 236,101.4 237,102.0 238,101.4 239,99.8 240,97.2 241,93.7 242,89.5 243,84.9 244,80.0 245,75.1 246,70.5 247,66.3 248,62.8 249,60.2 250,58.6 251,58.0 252,58.6 253,60.2 254,62.8 255,66.3 256,70.5 257,75.1 258,80.0 259,84.9 260,89.5 261,93.7 262,97.2 263,99.8 264,101.4 265,102.0 266,101.4 267,99.8 268,97.2 269,93.7 270,89.5 271,84.9 272,80.0 273,75.1 274,70.5 275,66.3 276,62.8 277,60.2 278,58.6 279,58.0 280,58.6 281,60.2 282,62.8 283,66.3 284,70.5 285,75.1 286,80.0 287,84.9 288,89.5 289,93.7 290,97.2 291,99.8 292,101.4 293,102.0 294,101.4 295,99.8 296,97.2 297,93.7 298,89.5 299,84.9 300,80.0" stroke="var(--art)" stroke-width="1.2"/>
+<path d="M20,14.0 L300,135.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M122,14 V200 M224,14 V200" stroke="currentColor" stroke-width=".6" stroke-dasharray="3 2"/>
+<rect x="122" y="205" width="102" height="10" fill="#e0a000" fill-opacity=".5" stroke="none"/>
+</g>
+<g font-size="12" fill="currentColor">
+<text x="10" y="232">kein Ton: Arterie zu</text>
+<text x="250" y="232" font-weight="700">Klopfgeräusche (Korotkow)</text>
+<text x="460" y="232">kein Ton: Arterie offen</text>
+<text x="250" y="22" font-weight="700">1. Ton = systolisch (120)</text>
+<text x="452" y="45" font-weight="700">letzter Ton =</text><text x="452" y="60" font-weight="700">diastolisch (80)</text>
+<text x="470" y="150" font-weight="700">Manschettendruck</text>
+<text x="40" y="128" fill="var(--art)" font-weight="700">Druck in der Arterie (120/80)</text></g>
+</svg>
+<figcaption>Die Manschette am <b>Oberarm</b> wird über den systolischen Wert aufgepumpt, bis die Arterie zu ist, und dann langsam abgelassen. Mit dem Stethoskop hört man in der Ellenbeuge, wie Blut stossweise durchspritzt: Die Wirbel erzeugen das Geräusch.</figcaption>
+</figure>
+<p><b>Warum so?</b> Die Messung ist indirekt und braucht keinen Stich. Der Oberarm ist gut erreichbar und liegt auf <b>Herzhöhe</b>; in den Beinen misst man im Stehen wegen der Schwerkraft über 200 mmHg.</p>
+
+<h3>Normwerte und Hypertonie<span class="lz">Normwerte nach Alter, Hypertonie und Grenzwerte</span></h3>
+<figure>
+<svg viewBox="0 0 640 120" role="img" aria-label="Skala: Erwachsene normal bis 140 zu 90, Grenzwert-Hypertonie bis 160 zu 95, manifeste Hypertonie darüber, maligne über 120 diastolisch">
+<rect x="0" y="20" width="250" height="40" fill="#178a4a"/><rect x="250" y="20" width="150" height="40" fill="#e0a000"/><rect x="400" y="20" width="140" height="40" fill="var(--art)"/><rect x="540" y="20" width="100" height="40" fill="#5c0a18"/>
+<g font-size="13" font-weight="700" text-anchor="middle"><text x="125" y="45" fill="#fff">normal bis 140/90</text><text x="325" y="45" fill="#1d1a1b">Grenzwert bis 160/95</text><text x="470" y="45" fill="#fff">manifest &gt;160/95</text><text x="590" y="45" fill="#fff">maligne</text></g>
+<g font-size="12" fill="currentColor" text-anchor="middle"><text x="125" y="80">Kinder bis ca. 100/70</text><text x="590" y="80">diastolisch</text><text x="590" y="95">über 120</text><text x="325" y="80">ab hier "zu hoch"</text></g>
+</svg>
+<figcaption>Die Werte stammen aus dem Theorieblatt. <b>Hypertonie</b> ist dauerhaft hoher Blutdruck, bei 90 % ohne bekannte Ursache (primär). Sie erhöht das Risiko für Schlaganfall und Herzinfarkt.</figcaption>
+</figure>
+<div class="miss"><b>Nicht aus den Unterlagen:</b> Die Richtwerte nach Alter sind gerundet. Heute gilt meist schon ab 140/90 als Hypertonie, für die Prüfung zählen aber die Werte des Theorieblatts.</div>
+<div class="scroll"><table>
+<thead><tr><th>Alter</th><th>Blutdruck</th><th>Ruhepuls</th></tr></thead>
+<tbody>
+<tr><td>Neugeborene</td><td>ca. 70/45</td><td>120 bis 140</td></tr>
+<tr><td>Kinder</td><td>ca. 100/70</td><td>80 bis 100</td></tr>
+<tr><td>Jugendliche</td><td>ca. 115/75</td><td>60 bis 80</td></tr>
+<tr><td>Erwachsene</td><td>120/80</td><td>60 bis 80</td></tr>
+<tr><td>Ältere</td><td>systolisch steigt (bis 140)</td><td>60 bis 80</td></tr>
+</tbody></table></div>
+
+<h3>Lagewechsel (Orthostase)<span class="lz">Veränderung von Puls und BD beim Lagewechsel</span></h3>
+<p><b>Orthostase</b> bedeutet aufrechte Körperhaltung. Beim Aufstehen muss sich der Kreislauf anpassen:</p>
+<figure>
+<svg viewBox="0 0 640 210" role="img" aria-label="Vom Liegen zum Stehen: Puls steigt, systolischer Druck sinkt leicht, diastolischer steigt leicht, Amplitude sinkt">
+<defs><marker id="a9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g font-size="13" fill="currentColor">
+<text x="0" y="20" font-weight="700">Aufstehen</text>
+<path d="M0,40 h120" stroke="currentColor" stroke-width="2" marker-end="url(#a9)"/><text x="130" y="45">Blut versackt in den Beinvenen</text>
+<path d="M0,70 h120" stroke="currentColor" stroke-width="2" marker-end="url(#a9)"/><text x="130" y="75">weniger Rückfluss → Schlagvolumen ↓</text>
+<path d="M0,100 h120" stroke="currentColor" stroke-width="2" marker-end="url(#a9)"/><text x="130" y="105">Reflex: Gefässe verengen (Widerstand ↑), Herz schlägt schneller</text>
+</g>
+<g font-size="14" font-weight="700" text-anchor="middle">
+<rect x="0" y="125" width="150" height="70" rx="10" fill="var(--art)" fill-opacity=".15"/><text x="75" y="155" fill="currentColor">Puls</text><text x="75" y="182" fill="var(--art)" font-size="22">↑</text>
+<rect x="160" y="125" width="150" height="70" rx="10" fill="var(--card)" stroke="var(--line)"/><text x="235" y="155" fill="currentColor">systolisch</text><text x="235" y="182" fill="currentColor" font-size="16">leicht ↓</text>
+<rect x="320" y="125" width="150" height="70" rx="10" fill="var(--card)" stroke="var(--line)"/><text x="395" y="155" fill="currentColor">diastolisch</text><text x="395" y="182" fill="currentColor" font-size="16">leicht ↑</text>
+<rect x="480" y="125" width="160" height="70" rx="10" fill="var(--card)" stroke="var(--line)"/><text x="560" y="155" fill="currentColor">Amplitude</text><text x="560" y="182" fill="currentColor" font-size="16">↓</text>
+</g></svg>
+<figcaption>Reguliert der Körper zu langsam, wird einem schwindlig.</figcaption>
+</figure>
+<p><b>Praktikum Puls:</b> Der Puls steigt von Liegen über Sitzen und Stehen bis zum Maximum nach dem Hüpfen und sinkt dann wieder. Trainierte erholen sich schneller.</p>
+<p>Bei <b>Arteriosklerose</b> verengen Plaques (LDL, Kalk) die Arterien. Reisst eine Plaque, bildet sich ein Thrombus; verschliesst er ein Herzkranzgefäss, ist das ein <b>Herzinfarkt</b> (Behandlung: Ballon, Stent).</p>
+</section>
+
+<!-- ===================== BEGRIFFE ===================== -->
+<section id="begriffe">
+<h2>Wichtige Begriffe</h2>
+<p>Diese Begriffe aus der Liste der Lehrperson musst du erklären können. Alle sind oben erklärt:</p>
+<p style="font-size:15px">Baustoffwechsel, Betriebsstoffwechsel, gesättigte und ungesättigte Fettsäuren, Cholesterin, Resorption, Pfortader, Enzymnamen, Organe des Verdauungstrakts, Pankreas (Bauchspeicheldrüse), Emulgator, Galle, Diastole, Systole, Orthostase, Windkesselfunktion, arteriovenöse Kopplung, Muskelpumpe, Taschenklappen, Segelklappen, Hypertonie, Krampfadern, arteriell, venös, Hämoglobin, Erythrozyten, Leukozyten, Thrombozyten, Monozyten, Prothrombin, Thrombin, Fibrinogen, Fibrin, Gefässreaktion, Thrombus, Thrombose, isoton, hyperton, hypoton, Plasma, Serum.</p>
+</section>
+</main>
+<footer style="text-align:center;color:#6b7280;font:13px ui-sans-serif,system-ui,sans-serif;padding:24px 16px 40px">© 2026 Elia Berger · Inoffizielle Lernhilfe der Klasse 2q · Keine Gewähr, im Zweifel gelten die Unterlagen der Lehrperson.</footer></body>
+</html>

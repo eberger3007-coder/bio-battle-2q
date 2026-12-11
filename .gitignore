@@ -1,0 +1,4 @@
+# Private Dateien nie hochladen
+*PRIVAT*
+.env
+node_modules/
