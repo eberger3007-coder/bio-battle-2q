@@ -60,7 +60,7 @@
       <div id="modes" class="list"></div>
 
       <div class="step"><span class="step-n">3</span><h2>Themen einzeln üben</h2></div>
-      <p class="muted small">10 Fragen, je 20 Sekunden. Schnelle Antworten geben Zeitbonus, ab 3 richtigen in Folge gibt es Serienbonus.</p>
+      <p class="muted small">10 Fragen von leicht bis schwer, je 15 Sekunden. Jede übrige Sekunde gibt 10 Bonuspunkte, ab 3 richtigen in Folge gibt es Serienbonus. Nach Ablauf der Zeit gibt es nur noch die halben Punkte.</p>
       <div id="sections" class="grid"></div>
 
       <a href="#boards" class="summary-link">
@@ -84,7 +84,8 @@
         <span id="q-score" class="pill"></span>
       </div>
       <div class="timer"><div id="timebar"></div></div>
-      <div class="quiz-meta"><span id="q-count"></span><span id="q-streak"></span></div>
+      <div class="quiz-meta"><span id="q-count"></span><span id="q-time" class="q-time"></span></div>
+      <div class="quiz-meta"><span id="q-level" class="level"></span><span id="q-streak"></span></div>
       <h2 id="question"></h2>
       <div id="answers"></div>
       <div id="explain" class="panel" hidden aria-live="polite"></div>

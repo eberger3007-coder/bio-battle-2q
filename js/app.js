@@ -1,11 +1,11 @@
 // Hauptlogik: Bildschirme, Quiz-Modi (Runde, Sprint, Duell), Punkte, Abzeichen.
-import { SECTIONS, QUESTIONS_PER_ROUND, SECONDS_PER_QUESTION, POINTS_CORRECT, POINTS_SPEED_MAX, POINTS_STREAK, SPRINT_SECONDS } from "./questions.js";
+import { SECTIONS, QUESTIONS_PER_ROUND, LEVEL_MIX, LEVEL_NAMES, POINTS_LEVEL, SECONDS_PER_QUESTION, POINTS_PER_SECOND, POINTS_STREAK, SPRINT_SECONDS } from "./questions.js";
 import * as api from "./leaderboard.js";
 import { sound } from "./sound.js";
 import { BADGES, owned, award } from "./badges.js";
 import { icon, tile } from "./icons.js";
 
-export const VERSION = "1.3.2";
+export const VERSION = "1.4.0";
 const $ = sel => document.querySelector(sel);
 // Element mit Text bauen. Benutzereingaben (Spitznamen) kommen nur über textContent
 // auf die Seite, nie über innerHTML. So kann niemand Code einschleusen (XSS).
@@ -146,10 +146,19 @@ $("#logout").addEventListener("click", () => { localStorage.removeItem("name"); 
 let game = null;
 
 function startRound(section) {
-  startGame({ mode: "round", section, qs: shuffle(ALL[section].questions).slice(0, QUESTIONS_PER_ROUND) });
+  startGame({ mode: "round", section, qs: pickRound(ALL[section].questions) });
 }
 function startSprint() {
   startGame({ mode: "sprint", section: "sprint", qs: shuffle(ALL.mix.questions) });
+}
+
+const level = q => q[4] || 1;
+// Wählt 10 Fragen: 3 leicht, 4 mittel, 3 schwer, aufsteigend sortiert. Fehlen Fragen einer Stufe, wird aufgefüllt.
+function pickRound(pool, rand = Math.random) {
+  const mixed = shuffle(pool, rand), picked = [];
+  for (const lv of [1, 2, 3]) picked.push(...mixed.filter(q => level(q) === lv).slice(0, LEVEL_MIX[lv]));
+  for (const q of mixed) { if (picked.length >= QUESTIONS_PER_ROUND) break; if (!picked.includes(q)) picked.push(q); }
+  return picked.slice(0, QUESTIONS_PER_ROUND).sort((a, b) => level(a) - level(b));
 }
 
 function startGame(g) {
@@ -166,10 +175,13 @@ function startGame(g) {
     bar.style.transform = `scaleX(${Math.max(0, left)})`;
     bar.classList.toggle("low", left < 0.25);
     if (game.mode === "sprint") $("#q-count").textContent = `${Math.max(0, Math.ceil((game.end - now) / 1000))} s`;
-    if (left <= 0 && !game.locked) {
-      if (game.mode === "sprint") { game.locked = true; finish(); return; }
-      answer(null, false);
+    else if (!game.locked) {
+      const sec = Math.max(0, Math.ceil(SECONDS_PER_QUESTION - (now - game.start) / 1000));
+      const t = $("#q-time");
+      t.textContent = sec > 0 ? `${sec} s` : "Zeit um: nur noch halbe Punkte";
+      t.classList.toggle("over", sec === 0);
     }
+    if (left <= 0 && !game.locked && game.mode === "sprint") { game.locked = true; finish(); return; }
     raf = requestAnimationFrame(tick);
   };
   raf = requestAnimationFrame(tick);
@@ -183,6 +195,12 @@ function nextQuestion() {
   game.locked = false;
   game.start = performance.now();
   if (game.mode !== "sprint") $("#q-count").textContent = `Frage ${game.i + 1} von ${game.qs.length}`;
+  const lv = level(game.qs[game.i]);
+  const tag = $("#q-level");
+  tag.textContent = `${LEVEL_NAMES[lv]} · ${POINTS_LEVEL[lv]} Punkte`;
+  tag.className = "level l" + lv;
+  $("#q-time").textContent = game.mode === "sprint" ? "" : `${SECONDS_PER_QUESTION} s`;
+  $("#q-time").classList.remove("over");
   $("#q-score").textContent = `${game.score}`;
   $("#q-streak").textContent = game.streak >= 2 ? `Serie ${game.streak}` : "";
   $("#question").textContent = q;
@@ -212,11 +230,17 @@ function answer(btn, ok) {
   if (ok) {
     game.streak++; game.right++;
     game.bestStreak = Math.max(game.bestStreak, game.streak);
-    const speed = game.mode === "sprint" ? 0 : Math.round(POINTS_SPEED_MAX * Math.max(0, 1 - secs / SECONDS_PER_QUESTION));
-    const bonus = game.streak >= 3 ? POINTS_STREAK : 0;
-    const pts = POINTS_CORRECT + speed + bonus;
+    const base = POINTS_LEVEL[level(game.qs[game.i])];
+    const over = game.mode !== "sprint" && secs >= SECONDS_PER_QUESTION;
+    const left = Math.max(0, Math.floor(SECONDS_PER_QUESTION - secs));
+    const speed = game.mode === "sprint" || over ? 0 : left * POINTS_PER_SECOND;
+    const bonus = game.streak >= 3 && !over ? POINTS_STREAK : 0;
+    const pts = over ? Math.round(base / 2) : base + speed + bonus;
     game.score += pts;
-    head = `Richtig · +${pts}` + (speed ? ` (davon ${speed} Zeitbonus` + (bonus ? `, ${bonus} Serienbonus)` : ")") : bonus ? ` (davon ${bonus} Serienbonus)` : "");
+    const parts = [];
+    if (speed) parts.push(`${speed} Zeitbonus für ${left} s`);
+    if (bonus) parts.push(`${bonus} Serienbonus`);
+    head = over ? `Richtig, aber zu spät · +${pts} (halbe Punkte)` : `Richtig · +${pts}` + (parts.length ? ` (davon ${parts.join(", ")})` : "");
     sound.play("right");
     if (secs < 3) giveBadge("fast");
     if (game.streak === 5) giveBadge("streak5");
@@ -225,7 +249,7 @@ function answer(btn, ok) {
     if (btn) btn.classList.add("wrong");
     game.streak = 0;
     game.wrong.push(game.qs[game.i]);
-    head = btn ? "Falsch" : "Zeit abgelaufen";
+    head = "Falsch";
     sound.play("wrong");
   }
   $("#q-score").textContent = `${game.score}`;
@@ -390,7 +414,7 @@ async function playDuel(id) {
     if (!d) { location.hash = "duel"; toast("Duell nicht gefunden"); return; }
     if (d.played) { location.hash = "duel-" + id; return; }
     const rand = rng(d.seed);
-    startGame({ mode: "duel", section: d.section, duelId: id, rand, qs: shuffle(ALL[d.section].questions, rand).slice(0, QUESTIONS_PER_ROUND) });
+    startGame({ mode: "duel", section: d.section, duelId: id, rand, qs: pickRound(ALL[d.section].questions, rand) });
   } catch (e) { console.error(e); location.hash = "duel"; toast("Duell konnte nicht geladen werden"); }
 }
 

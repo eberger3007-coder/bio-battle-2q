@@ -14,13 +14,13 @@ service cloud.firestore {
     match /boards/{code}/{section}/{uid} {
       allow list: if signedIn() && codeOk(code) && request.query.limit <= 50;
       allow get: if signedIn() && codeOk(code);
-      // Max. Punkte: Runde 10*150 + 8*25 = 1700, Sprint: max. ca. 120 Antworten in 60 s, also 15000
+      // Max. Punkte: Runde 1500 Grundpunkte + 10*150 Zeitbonus + 8*25 Serie = 3200; Sprint: max. ca. 120 Antworten * 225 = 27000, Grenze 30000
       function validEntry() {
         let d = request.resource.data;
         return d.keys().hasOnly(['name', 'score', 'ts']) && d.keys().hasAll(['name', 'score', 'ts'])
           && validName(d.name)
           && d.score is int && d.score >= 0
-          && d.score <= (section == 'sprint' ? 15000 : 1700)
+          && d.score <= (section == 'sprint' ? 30000 : 3200)
           && d.ts == request.time;
       }
       allow create: if signedIn() && codeOk(code) && request.auth.uid == uid
@@ -55,7 +55,7 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['name', 'score', 'right', 'ts'])
           && request.resource.data.keys().hasAll(['name', 'score', 'right', 'ts'])
           && validName(request.resource.data.name)
-          && request.resource.data.score is int && request.resource.data.score >= 0 && request.resource.data.score <= 1700
+          && request.resource.data.score is int && request.resource.data.score >= 0 && request.resource.data.score <= 3200
           && request.resource.data.right is int && request.resource.data.right >= 0 && request.resource.data.right <= 10
           && request.resource.data.ts == request.time;
         allow update, delete: if false;

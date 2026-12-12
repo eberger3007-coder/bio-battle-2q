@@ -161,3 +161,10 @@ input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px 
 .board li.empty .ico { width: 32px; height: 32px; color: var(--muted); }
 .logo { white-space: nowrap; }
 @media (max-width: 370px) { .top-board span { display: none; } .top-board { padding: 8px; } }
+
+/* ---------- Schwierigkeit und Zeit v1.4 ---------- */
+.level { font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+.level.l1 { background: #ecfdf5; color: #047857; } .level.l2 { background: #fffbeb; color: #b45309; } .level.l3 { background: #fef2f2; color: #b91c1c; }
+.q-time { font-weight: 700; color: var(--text); }
+.q-time.over { color: var(--bad); }
+.quiz-meta + .quiz-meta { margin-top: 6px; }
