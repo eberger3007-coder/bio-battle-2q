@@ -1,5 +1,5 @@
 // Hauptlogik: Bildschirme, Quiz-Modi (Runde, Sprint, Duell), Punkte, Abzeichen.
-import { SECTIONS, QUESTIONS_PER_ROUND, LEVEL_MIX, LEVEL_NAMES, POINTS_LEVEL, SECONDS_PER_QUESTION, POINTS_PER_SECOND, POINTS_STREAK, SPRINT_SECONDS } from "./questions.js";
+import { SECTIONS, QUESTIONS_PER_ROUND, LEVEL_MIX, LEVEL_NAMES, POINTS_LEVEL, SECONDS_PER_QUESTION, POINTS_PER_SECOND, POINTS_STREAK, SPRINT_SECONDS } from "./questions.js?v=2.1.0";
 import * as api from "./leaderboard.js";
 import { sound } from "./sound.js";
 import { BADGES, owned, award } from "./badges.js";
