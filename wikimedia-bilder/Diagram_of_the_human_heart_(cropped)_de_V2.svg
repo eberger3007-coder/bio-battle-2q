@@ -1,0 +1,895 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:osb="http://www.openswatchbook.org/uri/2009/osb"
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   version="1.0"
+   width="650"
+   height="650"
+   id="svg666"
+   inkscape:version="0.91 r"
+   sodipodi:docname="Diagram_of_the_human_heart_(cropped)_de.svg">
+  <metadata
+     id="metadata104">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <sodipodi:namedview
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1"
+     objecttolerance="10"
+     gridtolerance="10"
+     guidetolerance="10"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:window-width="1920"
+     inkscape:window-height="1148"
+     id="namedview102"
+     showgrid="false"
+     inkscape:zoom="1.4230769"
+     inkscape:cx="475.02703"
+     inkscape:cy="325"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg666" />
+  <defs
+     id="defs668">
+    <marker
+       inkscape:isstock="true"
+       style="overflow:visible"
+       id="marker8832"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="TriangleOutM">
+      <path
+         transform="scale(0.4)"
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         id="path8834" />
+    </marker>
+    <marker
+       inkscape:stockid="TriangleOutM"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker8478"
+       style="overflow:visible"
+       inkscape:isstock="true"
+       inkscape:collect="always">
+      <path
+         id="path8480"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         transform="scale(0.4)" />
+    </marker>
+    <marker
+       inkscape:stockid="TriangleOutM"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker8046"
+       style="overflow:visible"
+       inkscape:isstock="true"
+       inkscape:collect="always">
+      <path
+         id="path8048"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         transform="scale(0.4)" />
+    </marker>
+    <marker
+       inkscape:isstock="true"
+       style="overflow:visible"
+       id="marker7884"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="TriangleOutM"
+       inkscape:collect="always">
+      <path
+         transform="scale(0.4)"
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         id="path7886" />
+    </marker>
+    <marker
+       inkscape:stockid="TriangleOutM"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker7740"
+       style="overflow:visible"
+       inkscape:isstock="true"
+       inkscape:collect="always">
+      <path
+         id="path7742"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         transform="scale(0.4)" />
+    </marker>
+    <marker
+       inkscape:isstock="true"
+       style="overflow:visible"
+       id="marker7578"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="TriangleOutM"
+       inkscape:collect="always">
+      <path
+         transform="scale(0.4)"
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         id="path7580" />
+    </marker>
+    <marker
+       inkscape:stockid="TriangleOutM"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker7414"
+       style="overflow:visible"
+       inkscape:isstock="true"
+       inkscape:collect="always">
+      <path
+         id="path7416"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         transform="scale(0.4)" />
+    </marker>
+    <marker
+       inkscape:isstock="true"
+       style="overflow:visible"
+       id="marker7172"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="TriangleOutM"
+       inkscape:collect="always">
+      <path
+         transform="scale(0.4)"
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         id="path7174" />
+    </marker>
+    <marker
+       inkscape:stockid="TriangleOutM"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker7040"
+       style="overflow:visible"
+       inkscape:isstock="true"
+       inkscape:collect="always">
+      <path
+         id="path7042"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         transform="scale(0.4)" />
+    </marker>
+    <marker
+       inkscape:isstock="true"
+       style="overflow:visible"
+       id="marker6882"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="TriangleOutM"
+       inkscape:collect="always">
+      <path
+         transform="scale(0.4)"
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         id="path6884" />
+    </marker>
+    <marker
+       inkscape:stockid="TriangleOutM"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker6780"
+       style="overflow:visible"
+       inkscape:isstock="true"
+       inkscape:collect="always">
+      <path
+         id="path6782"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         transform="scale(0.4)" />
+    </marker>
+    <marker
+       inkscape:isstock="true"
+       style="overflow:visible"
+       id="marker6612"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="TriangleOutM"
+       inkscape:collect="always">
+      <path
+         transform="scale(0.4)"
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         id="path6614" />
+    </marker>
+    <marker
+       inkscape:stockid="TriangleOutM"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker6362"
+       style="overflow:visible"
+       inkscape:isstock="true"
+       inkscape:collect="always">
+      <path
+         id="path6364"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         transform="scale(0.4)" />
+    </marker>
+    <marker
+       inkscape:stockid="TriangleOutM"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker5970"
+       style="overflow:visible"
+       inkscape:isstock="true"
+       inkscape:collect="always">
+      <path
+         id="path5972"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         transform="scale(0.4)" />
+    </marker>
+    <marker
+       inkscape:isstock="true"
+       style="overflow:visible"
+       id="marker5443"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="TriangleOutM"
+       inkscape:collect="always">
+      <path
+         transform="scale(0.4)"
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         id="path5445" />
+    </marker>
+    <marker
+       inkscape:stockid="TriangleOutM"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="TriangleOutM"
+       style="overflow:visible"
+       inkscape:isstock="true"
+       inkscape:collect="always">
+      <path
+         id="path4442"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         transform="scale(0.4)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Mend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="Arrow1Mend"
+       style="overflow:visible;"
+       inkscape:isstock="true">
+      <path
+         id="path4306"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         transform="scale(0.4) rotate(180) translate(10,0)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Lstart"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker5289"
+       style="overflow:visible"
+       inkscape:isstock="true">
+      <path
+         id="path5291"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         transform="scale(0.8) translate(12.5,0)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Lstart"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="Arrow1Lstart"
+       style="overflow:visible"
+       inkscape:isstock="true">
+      <path
+         id="path4297"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         transform="scale(0.8) translate(12.5,0)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow2Lend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="Arrow2Lend"
+       style="overflow:visible;"
+       inkscape:isstock="true">
+      <path
+         id="path4318"
+         style="fill-rule:evenodd;stroke-width:0.625;stroke-linejoin:round;stroke:#ffffff;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         d="M 8.7185878,4.0337352 L -2.2072895,0.016013256 L 8.7185884,-4.0017078 C 6.9730900,-1.6296469 6.9831476,1.6157441 8.7185878,4.0337352 z "
+         transform="scale(1.1) rotate(180) translate(1,0)" />
+    </marker>
+    <linearGradient
+       id="linearGradient4609"
+       osb:paint="solid">
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="0"
+         id="stop4611" />
+    </linearGradient>
+    <marker
+       inkscape:stockid="Arrow1Lend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="Arrow1Lend"
+       style="overflow:visible;"
+       inkscape:isstock="true">
+      <path
+         id="path4300"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1;fill:#ffffff;fill-opacity:1"
+         transform="scale(0.8) rotate(180) translate(12.5,0)" />
+    </marker>
+    <linearGradient
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="0"
+       id="linearGradient695"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         style="stop-color:#ff0000;stop-opacity:1"
+         offset="0"
+         id="stop696" />
+      <stop
+         style="stop-color:#ffd700;stop-opacity:1"
+         offset="1"
+         id="stop697" />
+    </linearGradient>
+    <linearGradient
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="0"
+       id="linearGradient691"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad">
+      <stop
+         style="stop-color:#000000;stop-opacity:1"
+         offset="0"
+         id="stop692" />
+      <stop
+         style="stop-color:#ffffff;stop-opacity:1"
+         offset="1"
+         id="stop693" />
+    </linearGradient>
+    <linearGradient
+       x1="0"
+       y1="1.5000001e-007"
+       x2="1"
+       y2="1.5000001e-007"
+       id="linearGradient694"
+       xlink:href="#linearGradient695"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad" />
+    <radialGradient
+       cx="0.5"
+       cy="0.50000018"
+       r="0.5"
+       fx="0.5"
+       fy="0.50000018"
+       id="radialGradient698"
+       xlink:href="#linearGradient695"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad" />
+    <linearGradient
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="0"
+       id="linearGradient567"
+       xlink:href="#linearGradient695"
+       gradientUnits="objectBoundingBox"
+       spreadMethod="pad" />
+    <marker
+       inkscape:isstock="true"
+       style="overflow:visible"
+       id="marker5443-1"
+       refX="0"
+       refY="0"
+       orient="auto"
+       inkscape:stockid="TriangleOutM">
+      <path
+         inkscape:connector-curvature="0"
+         transform="scale(0.4,0.4)"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#ffffff;stroke-width:1pt;stroke-opacity:1"
+         d="m 5.77,0 -8.65,5 0,-10 8.65,5 z"
+         id="path5445-4" />
+    </marker>
+  </defs>
+  <path
+     d="M 158.51879,472.63444 L 150.47079,586.54744 C 154.09579,601.04844 164.97179,611.92343 182.06279,612.95943 C 199.15279,613.99644 208.47479,603.12043 215.72579,594.31643 L 223.25679,515.10244"
+     style="font-size:12px;fill:#9999ff;fill-rule:evenodd;stroke:#000000;stroke-width:2.5"
+     id="inferior_vena_cava" />
+  <path
+     d="m 89.181797,265.65675 c 21.243703,-0.31747 155.671763,7.37977 216.000943,5.96876 60.32918,-1.41101 204.43984,-17.29301 228.8834,-14.47099 l 0.52014,44.20715 c -22.363,0.94067 -67.65915,2.24314 -78.05894,21.52515 -14.56291,30.56828 -90.49528,-12.22696 -129.50074,-11.28628 -43.68472,1.03836 -208.40291,2.91337 -237.324664,-0.32652 -5.646514,-4.91865 -12.616384,-10.31848 -11.962209,-23.0438 0.14804,-14.56688 5.720535,-18.34043 11.44207,-22.57347 z"
+     style="font-size:12px;fill:#ffcc99;fill-rule:evenodd;stroke:#000000;stroke-width:2.37794137"
+     id="pulmonary_vein_2"
+     inkscape:connector-curvature="0" />
+  <path
+     d="m 463.73106,313.8215 c 10.31653,1.03489 57.01247,83.37187 54.29704,149.65462 -2.71439,66.28373 -16.83252,108.74608 -39.09379,102.01381 C 456.67199,558.75868 401.83082,462.95915 373.05356,432.92446 344.2763,402.88975 305.72455,365.08688 305.72455,365.08688 L 463.73106,313.8215 Z"
+     style="font-size:12px;fill:#7f7fe6;fill-rule:evenodd;stroke:#000000;stroke-width:1.27983952"
+     id="left_ventricle"
+     inkscape:connector-curvature="0" />
+  <path
+     d="m 104.74016,205.7096 c 21.24458,-0.31543 160.91587,9.95641 221.24756,8.55447 60.3317,-1.40193 162.27229,-13.08378 186.71687,-10.27991 l 0.52016,43.92263 c -22.36393,0.93462 -52.53128,-2.33655 -62.93151,16.82135 -14.56351,30.37155 -90.49904,-12.14826 -129.50613,-11.21363 -43.68654,1.03167 -186.60383,0.7378 -215.52679,-2.48124 -5.646748,-5.8216 -12.096747,-8.38281 -11.962705,-22.89549 -0.38612,-14.46953 6.240934,-17.28777 11.442545,-22.42818 z"
+     style="font-size:12px;fill:#ffcc99;fill-rule:evenodd;stroke:#000000;stroke-width:2.37032628"
+     id="pulmonary_vein_1"
+     inkscape:connector-curvature="0" />
+  <path
+     d="M 318.80468,266.29809 C 326.46268,225.45309 396.16968,220.03309 420.82868,235.22609 C 454.17368,255.76909 473.13668,317.57009 473.13668,317.57009 C 473.13668,317.57009 451.24268,314.88209 439.99168,331.03609 C 431.04368,343.8841 430.15168,373.50309 430.15168,373.50309 C 430.15168,373.50309 422.90068,344.50109 407.36368,339.32209 C 391.82768,334.14309 378.87968,339.84009 368.00368,343.46509 C 357.64568,334.14309 314.03368,291.74309 318.80468,266.29809 z "
+     style="font-size:12px;fill:#b3b3ff;fill-rule:evenodd;stroke-width:1pt"
+     id="left_atrium" />
+  <path
+     d="M 303.78568,360.03809 C 344.18068,385.4151 366.96768,425.29309 395.96968,464.65309 C 424.97268,504.01309 461.22468,559.9451 450.34868,569.7851 C 439.47368,579.62509 356.92468,575.2201 289.80168,552.1771 C 236.40668,533.8621 190.88368,488.47609 190.88368,488.47609 L 303.78568,360.03809 z "
+     style="font-size:12px;fill:#7f7fe6;fill-rule:evenodd;stroke-width:1.25"
+     id="right_ventricle" />
+  <path
+     d="M 166.02468,246.10109 C 166.54268,261.63809 139.14168,370.4411 142.20168,399.39809 C 148.93468,463.6171 201.24168,505.04909 210.56368,510.22809 C 212.63568,503.49509 213.67168,470.86709 232.31568,462.06309 C 250.95968,453.25909 274.26468,466.20609 274.26468,466.20609 C 274.26468,466.20609 259.24668,447.04509 259.24668,429.95309 C 259.24668,412.86409 272.71068,399.9161 278.40768,394.21909 C 279.44368,380.23609 282.55068,336.73309 271.67468,305.65909 C 260.79968,274.58509 228.17268,236.77909 228.17268,236.77909 L 166.02468,246.10109 z "
+     style="font-size:12px;fill:#b3b3ff;fill-rule:evenodd;stroke-width:1pt"
+     id="right_atrium" />
+  <path
+     d="M 245.7808,164.27396 C 212.6358,163.23796 127.3228,152.32896 109.5518,150.29296 C 103.1388,152.34496 97.3128,159.39496 97.0728,173.08596 C 96.8848,184.23496 103.6588,189.14796 109.5518,193.79996 C 109.5518,193.79996 213.1528,205.70496 244.7448,209.84796"
+     style="font-size:12px;fill:#e5b3ff;fill-rule:evenodd;stroke:#000000;stroke-width:2.5"
+     id="pulmonary_artery_2" />
+  <path
+     d="M 384.06468,348.67409 C 360.28568,308.30509 319.30268,293.03209 291.87368,223.31409 C 276.94468,184.63809 312.74268,129.0281 351.94968,157.02309 C 375.87968,174.48009 359.67368,215.80609 364.33468,213.73509 L 418.43368,209.1101 C 418.43368,203.93109 419.79268,195.86509 406.84568,143.55809 C 398.53368,110.64209 380.95068,107.8231 385.09368,91.768099 C 389.23668,75.713099 401.14868,60.695099 401.14868,60.695099 L 374.21868,39.979099 C 374.21868,39.979099 354.02068,88.143099 345.73368,87.107099 C 337.44768,86.071099 349.87768,38.943099 349.87768,38.943099 L 312.58868,35.836099 C 312.58868,35.836099 317.76868,85.036099 306.89268,92.805099 C 296.01668,100.5731 272.19368,43.604099 272.19368,43.604099 L 243.70868,60.695099 C 243.70868,60.695099 263.90668,84.517099 259.24568,106.2691 C 254.58468,128.0211 222.99368,148.73709 226.61868,223.31409 C 229.41168,280.36409 275.80168,320.49809 293.42768,343.4661 C 310.51768,365.21709 349.29468,410.66309 361.31668,404.64009 C 356.58568,380.73709 364.78768,354.28609 384.06468,348.67409 z "
+     style="font-size:12px;fill:#ff7f7f;fill-rule:evenodd;stroke:#000000;stroke-width:2.5"
+     id="aorta" />
+  <path
+     d="m 380.53658,342.82702 c 16.31707,13.14663 7.73008,27.17612 -3.98227,43.04463 -10.13269,13.72949 -25.70005,13.1494 -42.01585,0.004 -16.31454,-13.1446 -21.90361,-28.78806 -7.92711,-46.13514 12.99724,-16.13165 37.61196,-10.05686 53.92523,3.08671 z"
+     style="font-size:12px;fill:#cc6666;fill-rule:evenodd;stroke:#000000;stroke-width:2.50000095"
+     id="path592"
+     inkscape:connector-curvature="0" />
+  <path
+     d="m 158.77468,250.76209 c 5.696,-18.644 -4.374,-182.660991 -4.374,-182.660991 0,0 6.215,-15.02 31.592,-13.984 25.376,1.036 30.038,17.609 30.038,17.609 l 13.177,173.338991"
+     style="font-size:12px;fill:#9999ff;fill-rule:evenodd;stroke:#000000;stroke-width:2.5"
+     id="superior_vena_cava"
+     inkscape:connector-curvature="0" />
+  <ellipse
+     cx="102.13276"
+     cy="294.06265"
+     rx="36.107315"
+     ry="25.041538"
+     transform="matrix(0.95142552,-0.307879,0.33128279,0.94353151,0,0)"
+     style="font-size:12px;fill:#7f7fcc;fill-rule:evenodd;stroke:#000000;stroke-width:2.54949784"
+     id="vena_cava_in_2" />
+  <path
+     d="M 339.43968,245.81709 L 343.87968,227.57509 C 367.63668,215.67409 392.90568,216.34109 410.17568,222.49609 C 463.30968,242.16209 468.62268,298.71409 484.16368,312.87009 C 552.84768,376.93009 565.92468,565.0011 510.72468,588.2681 C 395.67768,636.4551 202.19368,553.12109 152.08468,470.15309 C 99.17468,383.75309 153.36468,327.36809 158.86868,248.84909 L 164.27268,270.3411 C 165.82068,353.80109 143.74168,332.53409 156.84768,413.71909 C 167.04068,452.30909 198.03468,497.27209 255.14168,522.20709 C 329.77368,555.7461 426.24868,570.9911 435.71468,559.3411 C 445.17968,547.69209 391.30068,505.4611 376.73768,471.24009 C 362.17568,437.01809 362.17568,423.9121 352.70968,413.71909 C 343.24468,403.52509 333.98568,388.02709 325.66668,380.74709 L 325.66868,366.08409 C 339.18768,380.64209 364.02568,411.76509 380.37868,422.4561 C 400.03668,434.83409 426.85168,464.31309 437.17068,487.98609 C 450.27668,516.3831 467.75168,548.4201 479.40168,538.9551 C 491.05168,529.4891 499.06068,488.71509 491.05168,450.85409 C 486.10368,428.36609 469.41068,411.79809 463.38168,372.94509 C 456.82968,332.89809 464.83968,316.15209 461.92668,305.23009 C 459.01468,294.30909 442.26768,253.53409 413.87068,238.97209 C 387.02568,226.58209 360.55468,235.6231 339.43968,245.81709 z "
+     style="font-size:12px;opacity:0.98999999;fill:#ff7fcc;fill-rule:evenodd;stroke:#000000;stroke-width:2.5"
+     id="heart" />
+  <path
+     d="M 335.89668,393.16795 C 322.34268,331.47795 330.71468,256.45796 358.16268,213.47396 C 385.61168,170.48796 490.74468,182.39996 490.74468,182.39996 L 490.74468,145.62896 C 471.06468,144.07596 413.99668,141.80196 377.32668,152.36196 C 331.59468,165.30396 312.58868,139.93196 294.98068,175.66696 C 283.36268,198.90196 291.35568,218.13496 286.17668,236.77896 C 280.99768,255.42296 266.49768,360.03795 272.19268,396.28995 C 292.45468,383.74195 314.12068,378.53596 335.89668,393.16795 z "
+     style="font-size:12px;fill:#e5b3ff;fill-rule:evenodd;stroke:#000000;stroke-width:2.5"
+     id="pulmonary_artery_1" />
+  <ellipse
+     cx="548.70959"
+     cy="341.55151"
+     rx="13.724213"
+     ry="19.938919"
+     transform="matrix(0.849057,0,0,0.935062,26.67174,-155.0983)"
+     style="font-size:12px;fill:#b37fe6;fill-rule:evenodd;stroke:#000000;stroke-width:2.80576992"
+     id="path564" />
+  <path
+     d="M 209.51368,492.14509 C 199.32368,489.36709 201.36168,465.33809 225.63168,455.75009 C 245.89168,447.22709 257.86768,454.71009 275.02568,466.14909 C 258.90768,464.06909 250.22468,458.1221 231.35168,468.74909 C 213.95368,479.06409 217.44868,493.78809 209.51368,492.14509 z "
+     style="font-size:12px;fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:2.5;stroke-linejoin:round"
+     id="tricuspid_valve_1" />
+  <path
+     d="M 276.52231,399.75115 C 271.96511,390.22297 249.60423,397.53945 248.81471,423.62277 C 247.66723,445.57254 258.76808,454.30131 275.34781,466.56345 C 267.92519,452.10589 258.34619,443.87453 261.94336,422.51605 C 265.7472,402.651 280.50348,409.1617 276.52231,399.75115 z "
+     style="font-size:12px;fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:2.50000095;stroke-linejoin:round"
+     id="tricuspid_valve_2" />
+  <path
+     d="M 376.52183,337.47887 C 370.29859,328.94551 384.01753,324.86925 401.29784,329.93144 C 416.8977,334.36701 426.46797,351.77175 431.56201,371.75421 C 420.97743,359.42202 414.86635,346.07214 399.44989,341.33879 C 380.06059,335.57894 385.33514,350.42693 376.52183,337.47887 z "
+     style="font-size:12px;fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:2.49999952;stroke-linejoin:round"
+     id="mitral_valve_1" />
+  <path
+     d="M 464.11081,316.13971 C 465.27664,305.64285 450.78862,306.88096 438.46633,320.01442 C 423.09895,335.72918 427.41061,352.07097 431.5241,372.27809 C 435.6841,356.56787 431.03486,341.3055 447.82246,327.61919 C 457.18416,319.56374 462.33271,327.47332 464.11081,316.13971 z "
+     style="font-size:12px;fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:2.50000215;stroke-linejoin:round"
+     id="mitral_valve_2" />
+  <path
+     d="M 335.33913,387.63735 C 335.33913,408.58995 324.62821,410.19921 304.92312,411.03464 C 287.87476,411.75815 270.867,405.47042 270.867,384.51781 C 270.867,363.56681 280.0466,330.96501 302.32357,330.96501 C 323.0397,330.96501 335.33913,366.68635 335.33913,387.63735 z "
+     style="font-size:12px;fill:#b37fe6;fill-rule:evenodd;stroke:#000000;stroke-width:2.50000072"
+     id="path591" />
+  <path
+     d="M 270.36558,378.91616 C 268.38314,405.07808 286.62513,408.87237 292.54934,399.27766 C 297.11345,391.18641 296.50151,368.81955 284.30994,357.06482 C 287.35025,366.76165 288.36234,374.95506 282.27659,379.48581 C 274.80909,385.68145 271.02133,370.43271 270.36558,378.91616 z "
+     style="font-size:12px;fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:2.50000262;stroke-linejoin:round"
+     id="pulmonary_valve_1" />
+  <path
+     d="M 336.04572,391.91475 C 336.4682,398.83839 327.58503,411.99185 315.94112,402.39741 C 308.90645,396.32966 310.42937,370.37946 322.62094,358.62473 C 319.58063,368.32155 319.60856,373.91548 324.13481,383.64505 C 328.51841,392.30177 335.67823,383.4134 336.04572,391.91475 z "
+     style="font-size:12px;fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:2.50000262;stroke-linejoin:round"
+     id="pulmonary_valve_2" />
+  <path
+     d="m 350.82649,393.02944 c 12.99597,17.86844 29.22056,7.41394 25.70867,-3.30152 -3.24006,-8.70641 -20.72829,-22.66394 -37.57447,-20.92772 9.37148,3.9303 19.40545,8.96122 18.94308,16.53423 -0.0811,9.70273 -12.21002,0.90949 -7.07728,7.69501 z"
+     style="font-size:12px;fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:2.5000031;stroke-linejoin:round"
+     id="aortic_valve_1"
+     inkscape:connector-curvature="0" />
+  <path
+     d="m 386.09327,348.40211 c 7.64347,4.14241 9.8875,18.37425 -4.95451,21.08514 -9.1741,1.46286 -24.3848,-14.87735 -25.50541,-31.77564 5.44986,8.57736 7.14322,11.64369 17.49807,14.45952 9.44293,2.23292 5.60607,-8.04703 12.96185,-3.76902 z"
+     style="font-size:12px;fill:#ffffff;fill-rule:evenodd;stroke:#000000;stroke-width:2.50000286;stroke-linejoin:round"
+     id="aortic_valve_2"
+     inkscape:connector-curvature="0" />
+  <ellipse
+     cx="250.87192"
+     cy="434.41135"
+     rx="31.456482"
+     ry="21.057648"
+     transform="matrix(0.717389,-0.744054,0.95079,0.71512,-389.4122,251.6769)"
+     style="font-size:12px;fill:#7f7fcc;fill-rule:evenodd;stroke:#000000;stroke-width:2.26296997"
+     id="vena_cava_in_1" />
+  <ellipse
+     cx="382.15723"
+     cy="216.81569"
+     rx="20.277725"
+     ry="12.478638"
+     transform="matrix(0.945601,7.752258e-2,-6.628828e-2,0.83062,-15.8154,-174.0802)"
+     style="font-size:12px;fill:#cc6666;fill-rule:evenodd;stroke:#000000;stroke-width:2.81170011"
+     id="path597" />
+  <ellipse
+     cx="382.15723"
+     cy="216.81569"
+     rx="20.277725"
+     ry="12.478638"
+     transform="matrix(0.732703,0.515286,-0.464454,0.626108,210.8872,-285.0745)"
+     style="font-size:12px;fill:#cc6666;fill-rule:evenodd;stroke:#000000;stroke-width:2.99218011"
+     id="path598" />
+  <ellipse
+     cx="382.15723"
+     cy="216.81569"
+     rx="20.277725"
+     ry="12.478638"
+     transform="matrix(0.740708,-0.430883,0.327749,0.711617,-97.03948,61.35079)"
+     style="font-size:12px;fill:#cc6666;fill-rule:evenodd;stroke:#000000;stroke-width:3.05806994"
+     id="path599" />
+  <ellipse
+     cx="513.67963"
+     cy="225.86543"
+     rx="15.13696"
+     ry="22.344185"
+     style="font-size:12px;fill:#e69966;fill-rule:evenodd;stroke:#000000;stroke-width:2.38254762"
+     id="path602" />
+  <ellipse
+     cx="533.49371"
+     cy="279.27435"
+     rx="15.145599"
+     ry="22.008293"
+     style="font-size:12px;fill:#e69966;fill-rule:evenodd;stroke:#000000;stroke-width:2.36524653"
+     id="path603" />
+  <text
+     x="178.35744"
+     y="27.512592"
+     style="font-size:20px;font-weight:normal;text-anchor:middle;stroke-width:1pt;font-family:Nimbus Sans L"
+     id="text680">
+    <tspan
+       x="178.35744"
+       y="27.512592"
+       id="tspan697">obere</tspan>
+    <tspan
+       x="178.35744"
+       y="47.512596"
+       id="tspan699">Hohlvene</tspan>
+  </text>
+  <text
+     x="321.78427"
+     y="127.65681"
+     style="font-size:20px;font-weight:normal;text-anchor:middle;stroke-width:1pt;font-family:Nimbus Sans L"
+     id="text704">
+    <tspan
+       id="tspan705">Aorta</tspan>
+  </text>
+  <text
+     x="547.0462"
+     y="160.14337"
+     style="font-weight:normal;font-size:20px;font-family:'Nimbus Sans L';text-anchor:middle;stroke-width:1pt"
+     id="text707">
+    <tspan
+       id="tspan708">Lungen-</tspan>
+    <tspan
+       x="547.0462"
+       y="180.14337"
+       id="tspan712">arterie</tspan>
+  </text>
+  <text
+     x="578.93402"
+     y="240.22192"
+     style="font-weight:normal;font-size:20px;font-family:'Nimbus Sans L';text-anchor:middle;stroke-width:1pt"
+     id="text714">
+    <tspan
+       id="tspan715">Lungen-</tspan>
+    <tspan
+       x="578.93402"
+       y="260.22192"
+       id="tspan717">venen</tspan>
+  </text>
+  <text
+     x="322.6329"
+     y="482.40472"
+     style="font-size:20px;font-weight:normal;text-anchor:middle;stroke-width:1pt;font-family:Nimbus Sans L"
+     id="text719">
+    <tspan
+       id="tspan720">rechte</tspan>
+    <tspan
+       x="322.6329"
+       y="502.40472"
+       id="tspan722">Kammer</tspan>
+  </text>
+  <text
+     x="433.81677"
+     y="411.52356"
+     style="font-weight:normal;font-size:20px;font-family:'Nimbus Sans L';text-anchor:middle;stroke-width:1pt"
+     id="text724">
+    <tspan
+       id="tspan725">linke</tspan>
+    <tspan
+       x="433.81677"
+       y="431.52356"
+       id="tspan727">Kammer</tspan>
+  </text>
+  <text
+     x="208.06119"
+     y="310.12277"
+     style="font-size:20px;font-weight:normal;text-anchor:middle;stroke-width:1pt;font-family:Nimbus Sans L"
+     id="text729">
+    <tspan
+       id="tspan730">rechter</tspan>
+    <tspan
+       x="208.06119"
+       y="330.12277"
+       id="tspan732">Vorhof</tspan>
+  </text>
+  <text
+     x="367.76999"
+     y="274.93268"
+     style="font-weight:normal;font-size:20px;font-family:'Nimbus Sans L';text-anchor:middle;stroke-width:1.25;stroke-dashoffset:0"
+     id="text734">
+    <tspan
+       style="stroke-dashoffset:0"
+       id="tspan735">linker</tspan>
+    <tspan
+       x="367.76999"
+       y="294.93268"
+       style="stroke-dashoffset:0"
+       id="tspan737">Vorhof</tspan>
+  </text>
+  <text
+     x="605.90363"
+     y="325.04016"
+     style="font-size:20px;font-weight:normal;text-anchor:middle;stroke-width:1pt;font-family:Nimbus Sans L"
+     id="text742">
+    <tspan
+       id="tspan743">Mitral-</tspan>
+    <tspan
+       x="605.90363"
+       y="345.04016"
+       id="tspan745">klappe</tspan>
+  </text>
+  <text
+     x="606.75226"
+     y="381.26935"
+     style="font-weight:normal;font-size:20px;font-family:'Nimbus Sans L';text-anchor:middle;stroke-width:1pt"
+     id="text747">
+    <tspan
+       id="tspan748">Aorten-</tspan>
+    <tspan
+       x="606.75226"
+       y="401.26935"
+       id="tspan750">klappe</tspan>
+  </text>
+  <text
+     x="70.687195"
+     y="510.36948"
+     style="font-weight:normal;font-size:20px;font-family:'Nimbus Sans L';text-anchor:middle;stroke-width:1pt"
+     id="text752">
+    <tspan
+       id="tspan753">Trikuspidal-</tspan>
+    <tspan
+       x="70.687195"
+       y="530.36951"
+       id="tspan755">klappe</tspan>
+  </text>
+  <text
+     x="70.463097"
+     y="438.44846"
+     style="font-weight:normal;font-size:20px;font-family:'Nimbus Sans L';text-anchor:middle;stroke-width:1pt"
+     id="text757">
+    <tspan
+       id="tspan758">Pulmonal-</tspan>
+    <tspan
+       x="70.463097"
+       y="458.44846"
+       id="tspan760">klappe</tspan>
+  </text>
+  <ellipse
+     cx="398.11188"
+     cy="-230.04379"
+     rx="20.329556"
+     ry="14.264227"
+     transform="matrix(0.53244307,0.84646581,-0.9810011,0.19400216,0,0)"
+     style="font-size:12px;fill:#e69966;fill-rule:evenodd;stroke:#000000;stroke-width:1.76254058"
+     id="path604-9" />
+  <ellipse
+     cx="354.26144"
+     cy="-221.84068"
+     rx="20.329556"
+     ry="14.264227"
+     transform="matrix(0.53244307,0.84646581,-0.9810011,0.19400216,0,0)"
+     style="font-size:12px;fill:#e69966;fill-rule:evenodd;stroke:#000000;stroke-width:1.76254058"
+     id="path604-9-0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;stroke-miterlimit:4;stroke-dasharray:2.5,2.5;stroke-dashoffset:0"
+     d="m 126.00636,515.04237 93.64406,-46.82203"
+     id="path4281"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;stroke-miterlimit:4;stroke-dasharray:2.5,2.5;stroke-dashoffset:0"
+     d="M 123.25212,444.80932 280.9322,390.41314"
+     id="path4283"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;stroke-miterlimit:4;stroke-dasharray:2.5,2.5;stroke-dashoffset:0"
+     d="M 569.43856,326.37712 440.67797,324.31144"
+     id="path4285"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;stroke-miterlimit:4;stroke-dasharray:2.5,2.5;stroke-dashoffset:0"
+     d="m 565.99576,384.90466 -182.46822,-23.41102 0,0 0,0"
+     id="path4287"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;stroke-miterlimit:4;stroke-dasharray:none;marker-end:url(#TriangleOutM)"
+     d="m 265.09534,260.96398 c 0,0 -25.4767,-46.82203 -3.4428,-99.15254"
+     id="path4291"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker5443)"
+     d="M 283.68644,110.16949 267.84958,74.364407"
+     id="path5501"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker5443-1)"
+     d="M 359.73631,106.04615 375.57317,70.241068"
+     id="path5501-3"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker5970)"
+     d="m 325,99.841101 2.75424,-35.805085"
+     id="path5962"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker6362)"
+     d="m 324.11441,220.96186 c 0,0 8.26271,-31.67372 -17.21399,-35.11652"
+     id="path6548"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker6612)"
+     d="m 324.18009,225.78178 c 0,0 -2.75424,-46.82203 35.80508,-46.13348"
+     id="path6604"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;stroke-miterlimit:4;stroke-dasharray:none;marker-end:url(#marker6780)"
+     d="m 434.27027,295.83784 c 0,0 -21.78378,0 -15.45946,28.10811"
+     id="path6772"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker6882)"
+     d="m 410.16216,259.2973 c 0,0 -9.83784,3.51351 -2.10811,38.64865"
+     id="path7000"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker7040)"
+     d="m 490.27027,222.86486 c 0,0 -28.81081,-4.21621 -37.94595,9.13514"
+     id="path7032"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#marker7172);stroke-miterlimit:4;stroke-dasharray:none"
+     d="m 508.05405,276.16216 c 0,0 -16.86486,-4.91892 -28.1081,2.81081"
+     id="path7380"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#marker7414);stroke-miterlimit:4;stroke-dasharray:none"
+     d="m 90.648649,288.10811 43.567571,1.4054 0,0"
+     id="path7544"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker7578)"
+     d="m 108.21622,227.56757 35.83783,1.4054 0,0"
+     id="path7570"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#marker7740);stroke-miterlimit:4;stroke-dasharray:none"
+     d="m 186.21622,101.89189 5.62162,76.5946"
+     id="path7732"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#marker7884);stroke-miterlimit:4;stroke-dasharray:none"
+     d="m 184.10811,588.86486 3.51351,-50.59459"
+     id="path7876"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#marker8046);stroke-miterlimit:4;stroke-dasharray:none"
+     d="m 197.45946,390 c 8.43243,-29.51351 38.64865,40.05405 38.64865,40.05405"
+     id="path8276"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#marker8478);stroke-miterlimit:4;stroke-dasharray:none"
+     d="m 428.64865,376.64865 c 4.91892,25.2973 -39.35135,5.62162 -39.35135,5.62162"
+     id="path8470"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker8832)"
+     d="m 277.56757,460.97297 c 35.13513,14.75676 28.10811,-52 28.10811,-52"
+     id="path8824"
+     inkscape:connector-curvature="0" />
+  <text
+     xml:space="preserve"
+     style="font-style:normal;font-weight:normal;font-size:40px;line-height:125%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+     x="598.7027"
+     y="250.86485"
+     id="text9296"
+     sodipodi:linespacing="125%"><tspan
+       sodipodi:role="line"
+       id="tspan9298"
+       x="598.7027"
+       y="250.86485" /></text>
+  <text
+     x="233.33614"
+     y="627.00592"
+     style="font-weight:normal;font-size:20px;font-family:'Nimbus Sans L';text-anchor:middle;stroke-width:1pt"
+     id="text680-1">
+    <tspan
+       x="233.33614"
+       y="627.00592"
+       id="tspan697-0">untere</tspan>
+    <tspan
+       x="233.33614"
+       y="647.00592"
+       id="tspan699-1">Hohlvene</tspan>
+  </text>
+</svg>
