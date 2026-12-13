@@ -53,7 +53,7 @@ export const SECTIONS = {
   },
   verdauung: {
     title: "Verdauung",
-    icon: "verdauung", color: "amber",
+    icon: "verdauung", color: "orange",
     questions: [
       ["Was ist Peristaltik?", "Wellenförmige Muskelbewegung, die den Speisebrei weiterschiebt", ["Die Spaltung der Stärke im Mund durch die Amylase", "Die Aufnahme der Fettbausteine in die Lymphgefässe", "Die Bildung von Galle in der Leber und Gallenblase"], "Peristaltik gehört zur mechanischen Verdauung, z. B. in Speiseröhre und Darm.", 2],
       ["Wie wird Pepsin aktiviert?", "Durch die Salzsäure im Magen", ["Durch die Galle im Zwölffingerdarm", "Durch den Speichel bereits im Mund", "Durch Trypsin aus dem Pankreassaft"], "So verdaut Pepsin nicht schon die Zellen, die es herstellen.", 2],
@@ -145,7 +145,7 @@ export const SECTIONS = {
   },
   herz: {
     title: "Herz & Kreislauf",
-    icon: "herz", color: "rose",
+    icon: "herz", color: "blue",
     questions: [
       ["Welche Phasen gehören zur Diastole?", "Entspannungs- und Füllungsphase", ["Anspannungs- und Austreibungsphase", "Nur die Austreibungsphase", "Anspannungs- und Füllungsphase"], "Systole = Anspannung + Austreibung.", 2],
       ["Was verhindert, dass die Segelklappen in den Vorhof zurückschlagen?", "Sehnenfäden", ["Die Taschenklappen", "Der Herzbeutel", "Die Herzkranzgefässe"], "Sie halten die Segel wie Leinen fest.", 2],

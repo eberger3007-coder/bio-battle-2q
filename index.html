@@ -7,11 +7,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self'; img-src 'self' data:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebaseappcheck.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#4f46e5">
+  <meta name="theme-color" content="#f6f8fa">
   <link rel="apple-touch-icon" href="icon.png">
   <title>Bio-Battle 2q</title>
   <meta name="claude:search" content="Lern-Quiz für eine Biologie-Prüfung mit Multiple-Choice-Fragen zu Ernährung, Verdauung, Blut sowie Herz und Kreislauf. Man spielt Runden mit Zeitbonus und Serien, einen Sprint und Duelle, sammelt Abzeichen und sieht Bestenlisten. Cleanes, handytaugliches Design wie eine Lern-App.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/head.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="js/app.js"></script>
 </head>
@@ -30,7 +31,13 @@
     <!-- Login: Klassencode + Spitzname -->
     <section id="login" class="screen" hidden>
       <h1>Bio-Battle 2q</h1>
-      <p class="muted">Ernährung, Verdauung, Blut, Herz und Kreislauf. Trainieren, Punkte sammeln, gegeneinander antreten.</p>
+      <p class="muted">Trainieren, Punkte sammeln, gegeneinander antreten.</p>
+      <div class="topics-band" aria-hidden="true">
+        <span class="tb-ern"><svg class="ico" viewBox="0 0 24 24"><path d="M12 7c-2-1.5-7-1.2-7 4.5C5 16 8 20 10 20c1 0 1.3-.5 2-.5s1 .5 2 .5c2 0 5-4 5-8.5C19 5.8 14 5.5 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/></svg>Ernährung</span>
+        <span class="tb-ver"><svg class="ico" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg>Verdauung</span>
+        <span class="tb-blu"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg>Blut</span>
+        <span class="tb-hk"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Herz und Kreislauf</span>
+      </div>
       <form id="login-form" class="panel" autocomplete="off" novalidate>
         <label id="code-row">Klassencode
           <input id="code" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="32" placeholder="steht im Klassenchat">

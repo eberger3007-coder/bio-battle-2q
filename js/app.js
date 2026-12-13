@@ -5,7 +5,7 @@ import { sound } from "./sound.js";
 import { BADGES, owned, award } from "./badges.js";
 import { icon, tile } from "./icons.js";
 
-export const VERSION = "1.4.0";
+export const VERSION = "2.0.0";
 const $ = sel => document.querySelector(sel);
 // Element mit Text bauen. Benutzereingaben (Spitznamen) kommen nur über textContent
 // auf die Seite, nie über innerHTML. So kann niemand Code einschleusen (XSS).
@@ -107,7 +107,7 @@ $("#login-form").addEventListener("submit", async ev => {
 // ---------- Startseite ----------
 // Karte, die als Ganzes antippbar ist (Link über die ganze Fläche), mit optionalem Bestenliste-Knopf.
 function card(cls, ic, color, title, sub, playHref, boardHref, action = "Starten") {
-  const c = el("div", cls);
+  const c = el("div", cls + " c-" + color);
   const link = el("a", "stretch"); link.href = playHref; link.append(el("span", "", title));
   const text = el("div", "card-text");
   text.append(el("h3", "", ""), el("p", "muted small", sub));
@@ -165,6 +165,7 @@ function startGame(g) {
   show("quiz");
   game = { ...g, i: 0, score: 0, streak: 0, bestStreak: 0, right: 0, wrong: [], answered: 0 };
   const info = g.mode === "sprint" ? { title: "Sprint" } : ALL[g.section];
+  $("#quiz").dataset.c = info.color || "indigo";
   $("#quiz-title").textContent = info.title + (g.mode === "duel" ? " · Duell" : "");
   if (g.mode === "sprint") game.end = performance.now() + SPRINT_SECONDS * 1000;
   let raf = 0;
