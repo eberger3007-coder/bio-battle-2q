@@ -5,7 +5,7 @@ import { sound } from "./sound.js";
 import { BADGES, owned, award } from "./badges.js";
 import { icon, tile } from "./icons.js";
 
-export const VERSION = "2.0.0";
+export const VERSION = "2.1.0";
 const $ = sel => document.querySelector(sel);
 // Element mit Text bauen. Benutzereingaben (Spitznamen) kommen nur über textContent
 // auf die Seite, nie über innerHTML. So kann niemand Code einschleusen (XSS).
