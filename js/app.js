@@ -1,11 +1,11 @@
 // Hauptlogik: Bildschirme, Quiz-Modi (Runde, Sprint, Duell), Punkte, Abzeichen.
-import { SECTIONS, QUESTIONS_PER_ROUND, LEVEL_MIX, LEVEL_NAMES, POINTS_LEVEL, SECONDS_PER_QUESTION, POINTS_PER_SECOND, POINTS_STREAK, SPRINT_SECONDS } from "./questions.js?v=2.3.0";
+import { SECTIONS, QUESTIONS_PER_ROUND, LEVEL_MIX, LEVEL_NAMES, POINTS_LEVEL, SECONDS_PER_QUESTION, POINTS_PER_SECOND, POINTS_STREAK, SPRINT_SECONDS } from "./questions.js?v=2.3.1";
 import * as api from "./leaderboard.js";
 import { sound } from "./sound.js";
 import { BADGES, owned, award } from "./badges.js";
 import { icon, tile } from "./icons.js";
 
-export const VERSION = "2.3.0";
+export const VERSION = "2.3.1";
 const $ = sel => document.querySelector(sel);
 // Element mit Text bauen. Benutzereingaben (Spitznamen) kommen nur über textContent
 // auf die Seite, nie über innerHTML. So kann niemand Code einschleusen (XSS).
